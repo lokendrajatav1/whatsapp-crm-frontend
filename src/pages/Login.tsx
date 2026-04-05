@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Lock, ArrowRight, MessageSquare, Loader2 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -12,7 +12,26 @@ export default function Login() {
   const [error, setError] = useState('');
   
   const navigate = useNavigate();
-  const setAuth = useAuthStore((state) => state.setAuth);
+  const { user, isAuthenticated, setAuth } = useAuthStore();
+  
+  useEffect(() => {
+    if (isAuthenticated && user) {
+       const role = user.role;
+       if (role === 'SUPER_ADMIN') {
+         navigate('/superadmin/dashboard', { replace: true });
+       } else if (role === 'ADMIN') {
+         navigate('/admin/dashboard', { replace: true });
+       } else if (role === 'TEAM_LEADER') {
+         navigate('/tl/dashboard', { replace: true });
+       } else if (role === 'SALES_EXEC') {
+         navigate('/sales/dashboard', { replace: true });
+       } else if (role === 'ACCOUNT_MANAGER') {
+         navigate('/am/dashboard', { replace: true });
+       } else if (role === 'FINANCE') {
+         navigate('/finance/dashboard', { replace: true });
+       }
+    }
+  }, [isAuthenticated, user, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -8,7 +8,6 @@ import {
   MessageSquare, 
   Phone, 
   Loader2,
-  AlertCircle,
   Eye,
   CheckCircle2,
   Trash2,

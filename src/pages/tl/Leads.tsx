@@ -8,7 +8,6 @@ import {
   MessageSquare, 
   Phone, 
   Loader2,
-  AlertCircle,
   Eye,
   CheckCircle2,
   Trash2,
@@ -202,10 +201,10 @@ export default function Leads() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2">
-            <h2 className="text-xl font-heading font-bold text-white italic uppercase tracking-tighter">Lead <span className="text-whatsapp">Assignments</span></h2>
-            <span className="bg-whatsapp/10 text-whatsapp px-2 py-0.5 rounded-full text-[10px] font-black">{totalLeads} TEAM SQUAD LEADS</span>
+            <h2 className="text-xl font-heading font-bold text-white italic uppercase tracking-tighter">Client <span className="text-whatsapp">Database</span></h2>
+            <span className="bg-whatsapp/10 text-whatsapp px-2 py-0.5 rounded-full text-[10px] font-black">{totalLeads} TOTAL ENQUIRIES</span>
           </div>
-          <p className="text-gray-500 font-medium mt-0.5 text-xs">Distribute and monitor lead performance across your assigned personnel.</p>
+          <p className="text-gray-500 font-medium mt-0.5 text-xs">Manage your business's multi-channel lead acquisition and interaction history.</p>
         </div>
         <div className="flex items-center space-x-3">
           {selectedLeads.length > 0 && (

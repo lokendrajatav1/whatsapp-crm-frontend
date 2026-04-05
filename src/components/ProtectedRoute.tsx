@@ -2,7 +2,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { useAuthStore } from '../store/auth';
 
 interface ProtectedRouteProps {
-  allowedRoles?: ('SUPER_ADMIN' | 'ADMIN' | 'AGENT')[];
+  allowedRoles?: ('SUPER_ADMIN' | 'ADMIN' | 'TEAM_LEADER' | 'SALES_EXEC' | 'ACCOUNT_MANAGER' | 'FINANCE' | 'AGENT')[];
 }
 
 export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {

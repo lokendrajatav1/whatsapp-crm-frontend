@@ -13,7 +13,6 @@ interface Business {
 
 export default function Businesses() {
   const [businesses, setBusinesses] = useState<Business[]>([]);
-  const [loading, setLoading] = useState(true);
   const [isModaling, setIsModaling] = useState(false);
   const [isConfigModaling, setIsConfigModaling] = useState(false);
   const [selectedBiz, setSelectedBiz] = useState<Business | null>(null);
@@ -28,7 +27,7 @@ export default function Businesses() {
     } catch (err) {
       toast.error('Failed to load businesses');
     } finally {
-      setLoading(false);
+      // Completed fetch
     }
   };
 

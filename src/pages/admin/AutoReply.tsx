@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Bot, Plus, Trash2, Power, MessageCircle, AlertCircle, ChevronRight, Hash } from 'lucide-react';
+import { Bot, Plus, Trash2, Power, AlertCircle, Hash } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../lib/api';
 import { toast } from 'react-hot-toast';

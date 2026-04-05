@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Briefcase
 } from 'lucide-react';
-import { Link, useLocation, Outlet } from 'react-router-dom';
+import { Link, useLocation, Outlet, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/auth';
 import { useModalStore } from '../store/modal';
 import { useSocketStore } from '../store/socket';
@@ -23,7 +23,8 @@ import { formatDistanceToNow } from 'date-fns';
 
 export default function DashboardLayout() {
   const location = useLocation();
-  const { user, logout } = useAuthStore();
+  const navigate = useNavigate();
+  const { user } = useAuthStore();
   const connectSocket = useSocketStore(state => state.connect);
   const isLeadModalOpen = useModalStore(state => state.isLeadModalOpen);
 
@@ -111,6 +112,7 @@ export default function DashboardLayout() {
     if (user?.role === 'FINANCE') {
       return [
         { icon: LayoutDashboard, label: 'Finance Hub', path: '/finance/dashboard' },
+        { icon: Briefcase, label: 'Payment Collection', path: '/finance/projects' },
         { icon: ShieldCheck, label: 'Manage Invoices', path: '/finance/invoices' },
         { icon: Calendar, label: 'Payment Reminders', path: '/finance/reminders' },
       ];
@@ -162,7 +164,7 @@ export default function DashboardLayout() {
             </div>
           </div>
           <button 
-            onClick={logout}
+            onClick={() => navigate('/logout')}
             className="w-full flex items-center space-x-3 px-3 py-2.5 text-red-400 hover:text-red-300 hover:bg-red-400/5 rounded-xl transition-all"
           >
             <LogOut className="w-4.5 h-4.5" />

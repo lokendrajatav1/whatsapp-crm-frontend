@@ -27,6 +27,11 @@ api.interceptors.response.use(
     if (status === 401) {
       useAuthStore.getState().logout();
       window.location.href = '/login';
+    } else if (status === 429) {
+      toast.error('Too many requests! Please slow down and try again in a few minutes.', {
+        id: 'api-error-429',
+        duration: 5000,
+      });
     } else {
       // Show proper error toast with status code
       toast.error(`Error [${status || 'Network'}]: ${message}`, {

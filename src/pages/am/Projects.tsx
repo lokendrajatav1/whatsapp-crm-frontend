@@ -3,17 +3,15 @@ import {
   Plus, 
   Loader2, 
   Layers, 
-  Calendar,
   Clock,
-  TrendingDown,
   CheckCircle2,
-  AlertCircle,
   TrendingUp,
   DollarSign,
   User,
   Briefcase,
   Pencil,
-  Trash2
+  Trash2,
+  X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../lib/api';
@@ -22,11 +20,12 @@ import { toast } from 'sonner';
 interface Project {
   id: string;
   name: string;
-  status: 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'ON_HOLD' | 'CANCELLED';
+  status: 'PENDING' | 'IN_PROGRESS' | 'PAUSED' | 'COMPLETED';
   startDate: string;
   endDate?: string;
   totalValue: number;
   paidAmount: number;
+  progress: number;
   lead: { id: string, name: string };
   service: { id: string, name: string };
 }
@@ -41,7 +40,10 @@ export default function Projects() {
     leadId: '',
     serviceId: '',
     totalValue: 0,
+    paidAmount: 0,
     startDate: new Date().toISOString().split('T')[0],
+    endDate: '',
+    progress: 0,
     status: 'PENDING'
   });
   const [leads, setLeads] = useState<any[]>([]);
@@ -93,10 +95,16 @@ export default function Projects() {
       
       setIsModalOpen(false);
       setEditingId(null);
-      setFormData({ name: '', leadId: '', serviceId: '', totalValue: 0, startDate: new Date().toISOString().split('T')[0], status: 'PENDING' });
+      setFormData({ name: '', leadId: '', serviceId: '', totalValue: 0, paidAmount: 0, startDate: new Date().toISOString().split('T')[0], endDate: '', progress: 0, status: 'PENDING' });
       fetchProjects();
     } catch (err: any) {
-      toast.error(err.message || 'Failed to process request');
+      const errorData = err.response?.data?.error;
+      if (typeof errorData === 'object' && errorData !== null) {
+        const messages = Object.entries(errorData).map(([f, m]) => `${f}: ${(m as any).join(', ')}`).join(' | ');
+        toast.error(messages);
+      } else {
+        toast.error(err.message || 'Failed to process request');
+      }
     }
   };
 
@@ -107,7 +115,10 @@ export default function Projects() {
       leadId: project.lead?.id || '',
       serviceId: project.service?.id || '',
       totalValue: project.totalValue,
+      paidAmount: project.paidAmount,
       startDate: new Date(project.startDate).toISOString().split('T')[0],
+      endDate: project.endDate ? new Date(project.endDate).toISOString().split('T')[0] : '',
+      progress: project.progress || 0,
       status: project.status
     });
     setIsModalOpen(true);
@@ -145,12 +156,13 @@ export default function Projects() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
          {[
            { label: 'Live Projects', value: projects.filter(p => p.status === 'IN_PROGRESS').length, icon: Layers, color: 'text-blue-400' },
-           { label: 'Projected Revenue', value: `₹${projects.reduce((a, b) => a + b.totalValue, 0).toLocaleString()}`, icon: TrendingUp, color: 'text-whatsapp' },
+           { label: 'Total Value', value: `₹${projects.reduce((a, b) => a + b.totalValue, 0).toLocaleString()}`, icon: TrendingUp, color: 'text-whatsapp' },
+           { label: 'Realized Revenue', value: `₹${projects.reduce((a, b) => a + b.paidAmount, 0).toLocaleString()}`, icon: DollarSign, color: 'text-emerald-400' },
            { label: 'Completion Rate', value: `${((projects.filter(p => p.status === 'COMPLETED').length / (projects.length || 1)) * 100).toFixed(0)}%`, icon: CheckCircle2, color: 'text-purple-400' },
-           { label: 'Pending Start', value: projects.filter(p => p.status === 'PENDING').length, icon: Clock, color: 'text-amber-400' }
+           { label: 'Deadline Alerts', value: projects.filter(p => p.endDate && new Date(p.endDate) < new Date() && p.status !== 'COMPLETED').length, icon: Clock, color: 'text-red-400' }
          ].map((stat, i) => (
            <div key={i} className="glass p-6 rounded-3xl border border-white/5 relative overflow-hidden group hover:border-white/10 transition-all bg-cyber-900/40">
               <stat.icon className={`absolute -right-4 -bottom-4 w-20 h-20 ${stat.color} opacity-5 group-hover:scale-110 transition-transform`} />
@@ -181,7 +193,8 @@ export default function Projects() {
                    <tr className="bg-white/5 border-b border-white/5">
                       <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">The Mission</th>
                       <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Context</th>
-                      <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">Status</th>
+                      <th className="px-5 py-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Execution</th>
+                      <th className="px-5 py-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">Status</th>
                       <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Financials</th>
                       <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] text-right">Actions</th>
                    </tr>
@@ -193,8 +206,10 @@ export default function Projects() {
                             <div>
                                <p className="text-white font-black uppercase italic tracking-tight">{p.name}</p>
                                <div className="flex items-center space-x-2 mt-1">
-                                  <Calendar className="w-3 h-3 text-slate-600" />
-                                  <p className="text-[10px] text-slate-500 font-bold uppercase">Launch: {new Date(p.startDate).toLocaleDateString()}</p>
+                                  <Clock className={`w-3 h-3 ${p.endDate && new Date(p.endDate) < new Date() && p.status !== 'COMPLETED' ? 'text-red-500' : 'text-slate-600'}`} />
+                                  <p className={`text-[10px] font-bold uppercase ${p.endDate && new Date(p.endDate) < new Date() && p.status !== 'COMPLETED' ? 'text-red-400' : 'text-slate-500'}`}>
+                                     Deadline: {p.endDate ? new Date(p.endDate).toLocaleDateString() : 'No Limit'}
+                                  </p>
                                </div>
                             </div>
                          </td>
@@ -210,16 +225,103 @@ export default function Projects() {
                                </div>
                             </div>
                          </td>
-                         <td className="px-8 py-6 text-center">
-                            <span className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border ${
-                               p.status === 'IN_PROGRESS' ? 'bg-blue-400/10 text-blue-400 border-blue-400/20' :
-                               p.status === 'COMPLETED' ? 'bg-whatsapp/10 text-whatsapp border-whatsapp/20' :
-                               p.status === 'ON_HOLD' ? 'bg-amber-400/10 text-amber-400 border-amber-400/20' :
-                               'bg-slate-500/10 text-slate-400 border-slate-500/20'
-                            }`}>
-                               {p.status.replace('_', ' ')}
-                            </span>
+                         <td className="px-5 py-4">
+                            <div className="w-40">
+                               <div className="flex justify-between items-center mb-1">
+                                  <div className="flex items-center space-x-2">
+                                     <button 
+                                       onClick={async () => {
+                                          try {
+                                             const currentProg = p.progress ?? 0;
+                                             const newProg = Math.max(0, currentProg - 5);
+                                             await api.patch(`/projects/${p.id}`, { progress: newProg });
+                                             fetchProjects();
+                                          } catch (err: any) {
+                                             const errorData = err.response?.data?.error;
+                                             if (typeof errorData === 'object' && errorData !== null) {
+                                               const messages = Object.entries(errorData).map(([f, m]) => `${f}: ${(m as any).join(', ')}`).join(' | ');
+                                               toast.error(messages);
+                                             } else {
+                                               toast.error('Quick update failed');
+                                             }
+                                          }
+                                       }}
+                                       className="w-4 h-4 rounded bg-white/5 flex items-center justify-center text-slate-500 hover:text-red-400 hover:bg-white/10 transition-all font-black text-[10px]"
+                                     >-</button>
+                                     <p className="text-[9px] font-black text-slate-600 uppercase tracking-tighter">Progress</p>
+                                     <button 
+                                       onClick={async () => {
+                                          try {
+                                             const currentProg = p.progress ?? 0;
+                                             const newProg = Math.min(100, currentProg + 5);
+                                             await api.patch(`/projects/${p.id}`, { progress: newProg });
+                                             fetchProjects();
+                                          } catch (err: any) {
+                                             const errorData = err.response?.data?.error;
+                                             if (typeof errorData === 'object' && errorData !== null) {
+                                               const messages = Object.entries(errorData).map(([f, m]) => `${f}: ${(m as any).join(', ')}`).join(' | ');
+                                               toast.error(messages);
+                                             } else {
+                                               toast.error('Quick update failed');
+                                             }
+                                          }
+                                       }}
+                                       className="w-4 h-4 rounded bg-white/5 flex items-center justify-center text-slate-500 hover:text-whatsapp hover:bg-white/10 transition-all font-black text-[10px]"
+                                     >+</button>
+                                  </div>
+                                  <p className="text-[9px] font-black text-blue-400 italic">{p.progress ?? 0}%</p>
+                               </div>
+                               <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                                  <motion.div 
+                                     initial={{ width: 0 }}
+                                     animate={{ width: `${p.progress ?? 0}%` }}
+                                     className={`h-full ${(p.progress ?? 0) >= 100 ? 'bg-whatsapp' : (p.progress ?? 0) > 50 ? 'bg-cyan-400' : 'bg-blue-500'}`}
+                                  />
+                               </div>
+                            </div>
                          </td>
+                          <td className="px-5 py-4 text-center">
+                             <div className="relative inline-block group/status">
+                               <div className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border flex items-center space-x-1.5 cursor-pointer hover:bg-white/5 transition-all ${
+                                  p.status === 'IN_PROGRESS' ? 'bg-blue-400/10 text-blue-400 border-blue-400/20' :
+                                  p.status === 'COMPLETED' ? 'bg-whatsapp/10 text-whatsapp border-whatsapp/20' :
+                                  p.status === 'PAUSED' ? 'bg-amber-400/10 text-amber-400 border-amber-400/20' :
+                                  'bg-slate-500/10 text-slate-400 border-slate-500/20'
+                               }`}>
+                                  <span>{p.status.replace('_', ' ')}</span>
+                                  <Clock className="w-2.5 h-2.5 opacity-50" />
+                               </div>
+                               <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-32 glass border border-white/10 rounded-xl overflow-hidden opacity-0 group-hover/status:opacity-100 pointer-events-none group-hover/status:pointer-events-auto transition-all z-20 shadow-2xl p-1">
+                                  {(['PENDING', 'IN_PROGRESS', 'PAUSED', 'COMPLETED'] as const).map(s => (
+                                     <button 
+                                        key={s}
+                                        onClick={async () => {
+                                           try {
+                                              const updateData: any = { status: s };
+                                              if (s === 'COMPLETED') updateData.progress = 100;
+                                              if (s === 'IN_PROGRESS' && (p.progress ?? 0) === 0) updateData.progress = 5;
+                                              
+                                              await api.patch(`/projects/${p.id}`, updateData);
+                                              fetchProjects();
+                                              toast.success(`Status: ${s}`);
+                                           } catch (err: any) {
+                                              const errorData = err.response?.data?.error;
+                                              if (typeof errorData === 'object' && errorData !== null) {
+                                                const messages = Object.entries(errorData).map(([f, m]) => `${f}: ${(m as any).join(', ')}`).join(' | ');
+                                                toast.error(messages);
+                                              } else {
+                                                toast.error('Update failed');
+                                              }
+                                           }
+                                        }}
+                                        className="w-full text-left px-3 py-2 rounded-lg text-[9px] font-black uppercase tracking-tighter hover:bg-white/5 text-slate-400 hover:text-white transition-all"
+                                     >
+                                        {s.replace('_', ' ')}
+                                     </button>
+                                  ))}
+                               </div>
+                             </div>
+                          </td>
                          <td className="px-8 py-6">
                             <div className="space-y-1">
                                <p className="text-sm font-black text-white italic tracking-tighter">₹{p.totalValue.toLocaleString()}</p>
@@ -264,7 +366,7 @@ export default function Projects() {
               onClick={() => {
                 setIsModalOpen(false);
                 setEditingId(null);
-                setFormData({ name: '', leadId: '', serviceId: '', totalValue: 0, startDate: new Date().toISOString().split('T')[0], status: 'PENDING' });
+                setFormData({ name: '', leadId: '', serviceId: '', totalValue: 0, paidAmount: 0, startDate: new Date().toISOString().split('T')[0], endDate: '', progress: 0, status: 'PENDING' });
               }} 
             />
             <motion.div 
@@ -335,7 +437,7 @@ export default function Projects() {
 
                  <div className="grid grid-cols-2 gap-6">
                     <div className="space-y-2">
-                       <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Launch Date</label>
+                       <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Launch date</label>
                        <input 
                          type="date"
                          className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 px-4 text-white focus:outline-none focus:ring-2 focus:ring-blue-400/20 transition-all font-bold"
@@ -343,6 +445,34 @@ export default function Projects() {
                          onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
                        />
                     </div>
+                    <div className="space-y-2">
+                       <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1 text-red-400">Deadline (End Date)</label>
+                       <input 
+                         type="date"
+                         className="w-full bg-white/5 border border-red-500/20 rounded-2xl py-4 px-4 text-white focus:outline-none focus:ring-2 focus:ring-red-400/20 transition-all font-bold"
+                         value={formData.endDate}
+                         onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+                       />
+                    </div>
+                 </div>
+
+                 <div className="space-y-4 pt-4 border-t border-white/5">
+                    <div className="flex justify-between items-center">
+                       <label className="text-[10px] font-black text-whatsapp uppercase tracking-widest ml-1 text-blue-400">Execution Progress: {formData.progress}%</label>
+                       {formData.progress === 100 && <CheckCircle2 className="w-4 h-4 text-whatsapp" />}
+                    </div>
+                    <input 
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="5"
+                      className="w-full h-2 bg-white/5 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                      value={formData.progress}
+                      onChange={(e) => setFormData({ ...formData, progress: parseInt(e.target.value) })}
+                    />
+                 </div>
+
+                 <div className="grid grid-cols-2 gap-6">
                     <div className="space-y-2">
                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Negotiated Value (₹)</label>
                        <div className="relative group">
@@ -354,6 +484,34 @@ export default function Projects() {
                             onChange={(e) => setFormData({ ...formData, totalValue: parseFloat(e.target.value) })}
                           />
                        </div>
+                    </div>
+                    <div className="space-y-2">
+                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Paid Amount (₹)</label>
+                        <div className="relative group">
+                           <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-blue-400 transition-colors" />
+                           <input 
+                             type="number" required min="0"
+                             className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-blue-400/20 transition-all font-bold placeholder-gray-700"
+                             value={formData.paidAmount}
+                             onChange={(e) => setFormData({ ...formData, paidAmount: parseFloat(e.target.value) })}
+                           />
+                        </div>
+                     </div>
+                 </div>
+
+                 <div className="space-y-2">
+                    <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Current Status</label>
+                    <div className="relative group">
+                       <Clock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-blue-400 transition-colors" />
+                       <select 
+                         className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-blue-400/20 transition-all font-black uppercase text-[10px] appearance-none"
+                         value={formData.status}
+                         onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
+                       >
+                          {['PENDING', 'IN_PROGRESS', 'PAUSED', 'COMPLETED'].map(s => (
+                             <option key={s} value={s}>{s.replace('_', ' ')}</option>
+                          ))}
+                       </select>
                     </div>
                  </div>
 
@@ -369,11 +527,5 @@ export default function Projects() {
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-function X(props: any) {
-  return (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>
   );
 }

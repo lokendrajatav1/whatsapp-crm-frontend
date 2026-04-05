@@ -8,12 +8,11 @@ import {
   Loader2, 
   Check, 
   CheckCheck,
-  Image as ImageIcon,
   FileText,
   MoreVertical,
   Paperclip
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import api from '../lib/api';
 import { useAuthStore } from '../store/auth';
 import { io, Socket } from 'socket.io-client';
@@ -35,13 +34,12 @@ interface Lead {
   status: string;
 }
 
+
 export default function Messages() {
   const { id } = useParams();
   const navigate = useNavigate();
   const user = useAuthStore(state => state.user);
   const [messages, setMessages] = useState<Message[]>([]);
-  const [totalMessages, setTotalMessages] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
   const [lead, setLead] = useState<Lead | null>(null);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
@@ -65,8 +63,6 @@ export default function Messages() {
         // Extract data array from paginated response
         const messagesData = Array.isArray(msgRes.data.data) ? msgRes.data.data : [];
         setMessages(messagesData);
-        setTotalMessages(msgRes.data.total || messagesData.length);
-        setTotalPages(msgRes.data.pages || 1);
       } catch (err) {
         console.error('Failed to fetch chat data');
         setMessages([]);

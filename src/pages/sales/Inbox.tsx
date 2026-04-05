@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import api from '../../lib/api';
-import { useAuthStore } from '../../store/auth';
 import { useSocketStore } from '../../store/socket';
 
 const formatTime = (dateStr: string) => {
@@ -49,7 +48,6 @@ interface Lead {
 export default function Inbox() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const user = useAuthStore(state => state.user);
   const socket = useSocketStore(state => state.socket);
   
   const [leads, setLeads] = useState<Lead[]>([]);

@@ -1,9 +1,9 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Logout from './pages/Logout';
+import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
 import DashboardLayout from './components/DashboardLayout';
 
@@ -52,6 +52,7 @@ import AMReminders from './pages/am/Reminders';
 // Finance
 import FinanceDashboard from './pages/finance/Dashboard';
 import FinanceInvoices from './pages/finance/Invoices';
+import FinanceProjects from './pages/finance/Projects';
 import FinanceReminders from './pages/finance/Reminders';
 
 function App() {
@@ -68,12 +69,13 @@ function App() {
           }}
         />
         <Routes>
-          {/* Public Landing (With Nav) */}
-          <Route path="/" element={<><Navbar /><Hero /></>} />
+          {/* Public Landing */}
+          <Route path="/" element={<Home />} />
           
           {/* Auth Pages (No Nav) */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/logout" element={<Logout />} />
 
           {/* Protected Area with Sidebar Layout */}
           <Route element={<ProtectedRoute />}>
@@ -129,6 +131,7 @@ function App() {
                  {/* Finance Specific (Billing & Payments) */}
                  <Route path="/finance">
                     <Route path="dashboard" element={<FinanceDashboard />} />
+                    <Route path="projects" element={<FinanceProjects />} />
                     <Route path="invoices" element={<FinanceInvoices />} />
                     <Route path="reminders" element={<FinanceReminders />} />
                     <Route index element={<Navigate to="dashboard" replace />} />

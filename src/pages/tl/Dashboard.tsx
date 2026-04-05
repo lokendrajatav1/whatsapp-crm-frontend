@@ -188,10 +188,10 @@ const TLPanel: React.FC = () => {
                         <p className="text-[9px] text-slate-500 uppercase font-black tracking-widest">{agent.role.replace('_', ' ')}</p>
                       </div>
                    </div>
-                   <div className="text-right">
-                      <p className="text-xs font-black text-white italic">₹{(agent.totalRevenue / 1000).toFixed(1)}k</p>
-                      <p className="text-[8px] text-slate-500 uppercase font-black font-mono">REVENUE</p>
-                   </div>
+                    <div className="text-right">
+                       <p className="text-xs font-black text-whatsapp italic">{agent.totalLeads}</p>
+                       <p className="text-[8px] text-slate-500 uppercase font-black font-mono">LEADS</p>
+                    </div>
                  </div>
                  
                  <div className="space-y-1">

@@ -25,7 +25,7 @@ interface Invoice {
   status: 'PENDING' | 'PAID' | 'OVERDUE' | 'CANCELLED';
   dueDate: string;
   createdAt: string;
-  project: { id: string, name: string, lead: { id: string, name: string } };
+  project: { id: string, name: string, leadId: string, lead: { id: string, name: string } };
 }
 
 export default function Invoices() {
@@ -71,7 +71,11 @@ export default function Invoices() {
     e.preventDefault();
     if (!reminderData.date || !reminderData.note || !selectedInvoice) return;
     try {
-      await api.post(`/leads/${selectedInvoice.project.lead.id}/reminders`, reminderData);
+      const targetLeadId = selectedInvoice.project.lead?.id || selectedInvoice.project.leadId;
+      console.log('Sending reminder for lead:', targetLeadId, 'via invoice:', selectedInvoice.id);
+      if (!targetLeadId) throw new Error('Lead identification failed');
+      
+      await api.post(`/leads/${targetLeadId}/reminders`, reminderData);
       toast.success('Payment follow-up scheduled');
       setReminderData({ date: '', note: '' });
       setIsReminderModalOpen(false);

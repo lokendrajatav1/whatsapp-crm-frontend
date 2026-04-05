@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import {
-  DollarSign,
   FileText,
   TrendingUp,
   Search,
-  Filter,
   ArrowDownRight,
   ArrowUpRight,
   CheckCircle2,
   Clock,
-  MoreVertical,
   Loader2,
   Receipt,
   AlertTriangle,
@@ -19,7 +16,6 @@ import { toast } from 'sonner';
 
 const FinancePanel: React.FC = () => {
   const [invoices, setInvoices] = useState<any[]>([]);
-  const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -29,12 +25,8 @@ const FinancePanel: React.FC = () => {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const [invoicesRes, statsRes] = await Promise.all([
-          api.get('/invoices'),
-          api.get(`/stats?period=${period}`),
-        ]);
-        setInvoices(invoicesRes.data || []);
-        setStats(statsRes.data);
+        const { data: invoicesData } = await api.get('/invoices');
+        setInvoices(invoicesData || []);
       } catch (err) {
         console.error('Failed to fetch finance data');
       } finally {
