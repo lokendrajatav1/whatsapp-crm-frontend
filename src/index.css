@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142.1 70.6% 45.3%; /* WhatsApp Green */
+    --primary-foreground: 144.9 80.4% 10%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 188.1 91.2% 41.2%; /* Cyan Accent */
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142.4 71.8% 29.2%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image: radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.15) 0, transparent 50%),
+                      radial-gradient(at 100% 0%, rgba(37, 211, 102, 0.15) 0, transparent 50%);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+}
+
+.glass {
+  @apply bg-cyber-800/40 backdrop-blur-md border border-white/10;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-accent to-whatsapp;
+}
+
+/* Premium Sonner Overrides */
+[data-sonner-toast] {
+  @apply rounded-[1.25rem] border border-white/10 bg-cyber-900/90 backdrop-blur-xl shadow-2xl p-4 !important;
+  font-family: 'Outfit', sans-serif !important;
+  letter-spacing: -0.01em;
+}
+
+[data-sonner-toast][data-type="success"] {
+  @apply border-whatsapp/30 bg-whatsapp/5 !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+  @apply border-red-500/30 bg-red-500/5 !important;
+}
+
+[data-sonner-toast] [data-title] {
+  @apply font-black uppercase text-[11px] tracking-widest text-slate-400 mb-1 !important;
+}
+
+[data-sonner-toast] [data-description] {
+  @apply text-white font-bold text-[13px] !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+  @apply bg-white/10 border-white/10 hover:bg-white/20 transition-all !important;
+  left: auto !important;
+  right: 8px !important;
+  top: 8px !important;
+  transform: none !important;
+  opacity: 0.5;
+}
+
+[data-sonner-toast]:hover [data-close-button] {
+  opacity: 1;
+}
