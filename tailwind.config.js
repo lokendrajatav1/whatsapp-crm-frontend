@@ -7,11 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        whatsapp: "#25D366",
+        whatsapp: {
+          DEFAULT: "#008069",
+          bright: "#25D366",
+          dark: "#075e54",
+        },
         cyber: {
-          900: "#020617",
-          800: "#0f172a",
-          700: "#1e293b",
+          900: "hsl(var(--background))",
+          800: "hsl(var(--card))",
+          700: "hsl(var(--muted))",
         },
         cyan: {
           accent: "#06b6d4",
@@ -54,6 +58,11 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         heading: ["Outfit", "sans-serif"],
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
     },
   },

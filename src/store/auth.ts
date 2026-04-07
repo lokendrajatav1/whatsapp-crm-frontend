@@ -3,8 +3,9 @@ import { persist } from 'zustand/middleware';
 
 interface User {
   id: string;
+  name?: string;
   email: string;
-  role: 'SUPER_ADMIN' | 'ADMIN' | 'TEAM_LEADER' | 'SALES_EXEC' | 'ACCOUNT_MANAGER' | 'FINANCE';
+  role: 'SUPER_ADMIN' | 'ADMIN' | 'TEAM_LEADER' | 'SALES_EXEC' | 'ACCOUNT_MANAGER';
   business?: {
     id: string;
     name: string;

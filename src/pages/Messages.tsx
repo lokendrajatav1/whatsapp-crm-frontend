@@ -133,53 +133,53 @@ export default function Messages() {
   if (loading) {
     return (
       <div className="h-[calc(100vh-120px)] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-whatsapp animate-spin" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
     <div className="h-[calc(100vh-120px)] flex flex-col max-w-4xl mx-auto space-y-4 animate-in fade-in duration-500">
-      <div className="glass p-4 rounded-[32px] border border-white/5 flex items-center justify-between shadow-2xl">
+      <div className="bg-card p-4 rounded-lg border border-border flex items-center justify-between shadow-none">
         <div className="flex items-center space-x-4">
           <button 
             onClick={() => navigate('/leads')}
-            className="p-2.5 hover:bg-white/5 rounded-2xl transition-all text-gray-500 hover:text-white"
+            className="p-2.5 hover:bg-muted/50 rounded-lg transition-all text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-whatsapp/20 to-emerald-500/10 flex items-center justify-center border border-whatsapp/20">
-              <User className="w-6 h-6 text-whatsapp" />
+            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center border border-border">
+              <User className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h2 className="text-white font-bold text-lg tracking-tight">{lead?.name || 'Unknown Lead'}</h2>
+              <h2 className="text-foreground font-bold text-lg tracking-tight">{lead?.name || 'Unknown Lead'}</h2>
               <div className="flex items-center space-x-2">
-                <span className="w-2 h-2 rounded-full bg-whatsapp animate-pulse" />
-                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Active Chat</p>
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Active Chat</p>
               </div>
             </div>
           </div>
         </div>
         <div className="flex items-center space-x-2">
-           <button className="p-2.5 hover:bg-white/5 rounded-2xl transition-all text-gray-500">
+           <button className="p-2.5 hover:bg-muted/50 rounded-lg transition-all text-muted-foreground">
              <Phone className="w-5 h-5" />
            </button>
-           <button className="p-2.5 hover:bg-white/5 rounded-2xl transition-all text-gray-500">
+           <button className="p-2.5 hover:bg-muted/50 rounded-lg transition-all text-muted-foreground">
              <MoreVertical className="w-5 h-5" />
            </button>
         </div>
       </div>
 
-      <div className="flex-1 glass rounded-[40px] border border-white/5 overflow-y-auto p-8 space-y-6 shadow-2xl bg-cyber-900/40 relative">
-        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-cyber-900/60 to-transparent pointer-events-none z-10" />
+      <div className="flex-1 bg-card rounded-lg border border-border overflow-y-auto p-8 space-y-6 shadow-none relative">
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-background/60 to-transparent pointer-events-none z-10" />
         
         {messages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center space-y-4 opacity-50">
-            <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center">
+            <div className="w-20 h-20 bg-muted/50 rounded-full flex items-center justify-center">
                <Send className="w-10 h-10 text-gray-700 -rotate-12" />
             </div>
-            <p className="text-gray-500 font-bold text-lg">Your shared inbox is ready.</p>
+            <p className="text-muted-foreground font-bold text-lg">Your shared inbox is ready.</p>
             <p className="text-gray-600 text-sm max-w-xs">Send a message to start the conversation with {lead?.name}.</p>
           </div>
         ) : (
@@ -190,26 +190,26 @@ export default function Messages() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               className={`flex ${msg.direction === 'OUTBOUND' ? 'justify-end' : 'justify-start'}`}
             >
-              <div className={`max-w-[75%] rounded-[24px] px-5 py-4 text-sm shadow-xl relative ${
+              <div className={`max-w-[75%] rounded-lg px-5 py-4 text-sm shadow-none relative ${
                 msg.direction === 'OUTBOUND' 
-                  ? 'bg-gradient-to-br from-whatsapp to-emerald-600 text-white rounded-tr-sm'
-                  : 'glass border-white/5 text-gray-200 rounded-tl-sm'
+                  ? 'bg-primary text-primary-foreground rounded-tr-sm'
+                  : 'bg-muted/30 border border-border text-foreground rounded-tl-sm'
               }`}>
                 {msg.type === 'IMAGE' && msg.mediaUrl && (
-                  <div className="mb-3 rounded-xl overflow-hidden border border-white/10">
+                  <div className="mb-3 rounded-xl overflow-hidden border border-border">
                     <img src={`https://graph.facebook.com/v21.0/${msg.mediaUrl}`} alt="Attachment" className="w-full h-auto max-h-60 object-cover" />
                   </div>
                 )}
                 {msg.type === 'DOCUMENT' && (
-                  <div className="mb-3 p-3 bg-white/5 rounded-xl border border-white/10 flex items-center space-x-3">
-                    <FileText className="w-6 h-6 text-whatsapp" />
+                  <div className="mb-3 p-3 bg-muted/50 rounded-xl border border-border flex items-center space-x-3">
+                    <FileText className="w-6 h-6 text-primary" />
                     <span className="text-xs font-bold truncate flex-1">Document Attachment</span>
                   </div>
                 )}
                 
                 <p className="leading-relaxed font-medium">{msg.content}</p>
                 
-                <div className={`flex items-center justify-end space-x-1.5 mt-2 ${msg.direction === 'OUTBOUND' ? 'text-white/60' : 'text-gray-500'}`}>
+                <div className={`flex items-center justify-end space-x-1.5 mt-2 ${msg.direction === 'OUTBOUND' ? 'text-foreground/60' : 'text-muted-foreground'}`}>
                   <span className="text-[10px] font-bold">
                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
@@ -226,9 +226,9 @@ export default function Messages() {
 
       <form 
         onSubmit={handleSendMessage}
-        className="glass p-3 rounded-[32px] border border-white/5 flex items-center space-x-2 shadow-2xl bg-cyber-900/60 backdrop-blur-xl"
+        className="bg-card p-3 rounded-lg border border-border flex items-center space-x-2 shadow-none"
       >
-        <button type="button" className="p-3.5 hover:bg-white/5 rounded-2xl transition-all text-gray-500 hover:text-whatsapp">
+        <button type="button" className="p-3.5 hover:bg-muted/50 rounded-lg transition-all text-muted-foreground hover:text-primary">
           <Paperclip className="w-6 h-6" />
         </button>
         <input 
@@ -236,17 +236,17 @@ export default function Messages() {
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
           placeholder="Message..."
-          className="flex-1 bg-transparent border-none focus:ring-0 text-white placeholder-gray-600 px-4 font-medium"
+          className="flex-1 bg-transparent border-none focus:ring-0 text-foreground placeholder-gray-600 px-4 font-medium"
         />
         <button 
           type="submit"
           disabled={!newMessage.trim() || sending}
-          className="bg-whatsapp w-14 h-14 rounded-2xl flex items-center justify-center hover:scale-105 active:scale-95 disabled:grayscale disabled:opacity-50 transition-all shadow-lg shadow-whatsapp/30"
+          className="bg-primary w-14 h-14 rounded-lg flex items-center justify-center hover:bg-primary/90 active:scale-95 disabled:grayscale disabled:opacity-50 transition-all shadow-none"
         >
           {sending ? (
-            <Loader2 className="w-6 h-6 text-cyber-900 animate-spin" />
+            <Loader2 className="w-6 h-6 text-primary-foreground animate-spin" />
           ) : (
-            <Send className="w-6 h-6 text-cyber-900 -mr-1" />
+            <Send className="w-6 h-6 text-primary-foreground -mr-1" />
           )}
         </button>
       </form>

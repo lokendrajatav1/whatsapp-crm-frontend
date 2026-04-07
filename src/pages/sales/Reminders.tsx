@@ -62,74 +62,73 @@ export default function Reminders() {
   if (loading) {
     return (
       <div className="h-[calc(100vh-120px)] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-whatsapp animate-spin" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-500">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-8">
         <div>
-          <h2 className="text-4xl font-black text-white tracking-tighter mb-2 uppercase italic">
-            Active <span className="text-whatsapp">Follow-Ups</span>
+          <h2 className="text-4xl font-black text-foreground tracking-tighter mb-2 uppercase">
+            Active <span className="text-primary">Follow-Ups</span>
           </h2>
-          <p className="text-slate-500 font-bold tracking-widest text-[10px] uppercase">
+          <p className="text-muted-foreground font-bold tracking-widest text-[10px] uppercase">
             Never miss a closing. Track all scheduled tasks and reminders.
           </p>
         </div>
 
-        <div className="flex items-center gap-4 bg-cyber-800/50 p-2 rounded-2xl border border-white/5 shadow-xl">
+        <div className="flex items-center gap-4 bg-muted/30 p-2 rounded-lg border border-border">
            {(['PENDING', 'COMPLETED', 'ALL'] as const).map(s => (
-             <button
-               key={s}
-               onClick={() => setStatusFilter(s)}
-               className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all ${
-                 statusFilter === s 
-                   ? 'bg-whatsapp/20 text-whatsapp border border-whatsapp/30 shadow-[0_0_15px_rgba(37,211,102,0.2)]' 
-                   : 'text-slate-500 hover:text-white hover:bg-white/5 border border-transparent'
-               }`}
-             >
+              <button
+                key={s}
+                onClick={() => setStatusFilter(s)}
+                className={`px-6 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all h-10 ${
+                  statusFilter === s 
+                    ? 'bg-primary/20 text-primary border border-primary/30' 
+                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/50 border border-transparent'
+                }`}
+              >
                {s}
              </button>
            ))}
         </div>
       </div>
 
-      <div className="glass rounded-[2.5rem] border border-white/5 shadow-2xl bg-cyber-900/40 p-1">
+      <div className="bg-card rounded-lg border border-border p-1">
         {/* Controls */}
-        <div className="p-6 border-b border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="p-6 border-b border-border flex flex-col md:flex-row items-center justify-between gap-6">
            <div className="relative flex-1 max-w-md w-full">
-             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-             <input 
-               type="text" 
-               placeholder="Search by client, phone, or notes..." 
-               value={search}
-               onChange={(e) => setSearch(e.target.value)}
-               className="w-full bg-cyber-900 border border-white/10 rounded-2xl py-3 pl-11 pr-4 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all placeholder-slate-600"
-             />
+             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input 
+                type="text" 
+                placeholder="Search by client, phone, or notes..." 
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full bg-background border border-border rounded-lg py-3 pl-11 pr-4 text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all placeholder-slate-600 h-11"
+              />
            </div>
-           
-           <div className="flex bg-slate-800/50 rounded-xl p-1 border border-white/5">
-              <button className="px-4 py-2 text-[10px] font-black text-slate-400 uppercase flex items-center hover:text-white transition-colors">
-                 <Filter className="w-3 h-3 mr-2" /> Filter
-              </button>
-           </div>
+                      <div className="flex bg-muted/50 rounded-lg p-1 border border-border">
+               <button className="px-4 py-2 text-[10px] font-black text-muted-foreground uppercase flex items-center hover:text-foreground transition-colors h-9">
+                  <Filter className="w-3 h-3 mr-2" /> Filter
+               </button>
+            </div>
         </div>
 
         {/* Table representation */}
         <div className="overflow-auto relative min-h-[400px]">
           <table className="w-full text-left border-collapse min-w-[800px]">
-             <thead className="sticky top-0 z-10 bg-cyber-900/90 backdrop-blur-md">
-               <tr className="border-b border-white/5">
-                 <th className="px-6 py-5 text-[10px] font-extrabold text-slate-500 uppercase tracking-widest w-16 text-center">Status</th>
-                 <th className="px-6 py-5 text-[10px] font-extrabold text-slate-500 uppercase tracking-widest">Date & Time</th>
-                 <th className="px-6 py-5 text-[10px] font-extrabold text-slate-500 uppercase tracking-widest w-[30%]">Client Profile</th>
-                 <th className="px-6 py-5 text-[10px] font-extrabold text-slate-500 uppercase tracking-widest w-[35%]">Objective / Note</th>
-                 <th className="px-6 py-5 text-[10px] font-extrabold text-slate-500 uppercase tracking-widest text-right">Actions</th>
+             <thead className="sticky top-0 z-10 bg-card">
+               <tr className="border-b border-border">
+                 <th className="px-6 py-5 text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest w-16 text-center">Status</th>
+                 <th className="px-6 py-5 text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">Date & Time</th>
+                 <th className="px-6 py-5 text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest w-[30%]">Client Profile</th>
+                 <th className="px-6 py-5 text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest w-[35%]">Objective / Note</th>
+                 <th className="px-6 py-5 text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest text-right">Actions</th>
                </tr>
              </thead>
-             <tbody className="divide-y divide-white/5">
+             <tbody className="divide-y divide-border">
                 <AnimatePresence>
                   {filteredReminders.length === 0 ? (
                     <tr>
@@ -138,11 +137,11 @@ export default function Reminders() {
                           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                           className="py-24 flex flex-col items-center justify-center text-center opacity-60"
                         >
-                          <div className="bg-white/5 w-16 h-16 rounded-full flex items-center justify-center mb-4">
-                            <Bell className="w-8 h-8 text-slate-500" />
+                          <div className="bg-muted/50 w-16 h-16 rounded-lg flex items-center justify-center mb-4">
+                            <Bell className="w-8 h-8 text-muted-foreground" />
                           </div>
-                          <p className="text-white font-bold text-lg mb-1">Peaceful Quiet</p>
-                          <p className="text-slate-500 text-xs font-medium">No schedule matched your criteria.</p>
+                          <p className="text-foreground font-bold text-lg mb-1">Peaceful Quiet</p>
+                          <p className="text-muted-foreground text-xs font-medium">No schedule matched your criteria.</p>
                         </motion.div>
                       </td>
                     </tr>
@@ -150,31 +149,31 @@ export default function Reminders() {
                     filteredReminders.map((reminder) => (
                       <tr 
                         key={reminder.id} 
-                        className={`group hover:bg-white/[0.02] transition-colors ${reminder.isDone ? 'opacity-40 hover:opacity-100' : ''}`}
+                        className={`group hover:bg-muted/10 transition-colors ${reminder.isDone ? 'opacity-40 hover:opacity-100' : ''}`}
                       >
                         {/* Status Toggle */}
                         <td className="px-6 py-5 text-center">
                           <button 
                             onClick={() => toggleDone(reminder.id, reminder.leadId, reminder.isDone)}
-                            className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all mx-auto ${
+                            className={`w-6 h-6 rounded-lg flex items-center justify-center border-2 transition-all mx-auto ${
                               reminder.isDone 
-                                ? 'bg-whatsapp border-whatsapp shadow-[0_0_15px_#25d36633]' 
-                                : 'border-slate-600 hover:border-whatsapp group-hover:bg-whatsapp/10'
+                                ? 'bg-primary border-primary' 
+                                : 'border-slate-600 hover:border-primary group-hover:bg-primary/10'
                             }`}
                           >
-                            {reminder.isDone && <CheckCircle2 className="w-4 h-4 text-cyber-900" />}
+                            {reminder.isDone && <CheckCircle2 className="w-4 h-4 text-primary-foreground" />}
                           </button>
                         </td>
                         
                         {/* Date/Time */}
                         <td className="px-6 py-5">
                           <div className="flex items-center space-x-3">
-                            <div className="w-10 h-10 rounded-xl bg-cyber-800 flex items-center justify-center border border-white/5 text-whatsapp group-hover:bg-whatsapp/10 transition-colors">
-                               <Calendar className="w-4 h-4" />
-                            </div>
+                             <div className="w-10 h-10 rounded-lg bg-muted/30 flex items-center justify-center border border-border text-primary group-hover:bg-primary/10 transition-colors">
+                                <Calendar className="w-4 h-4" />
+                             </div>
                             <div>
-                               <p className="text-sm font-bold text-white mb-0.5">{new Date(reminder.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
-                               <p className="text-[10px] text-whatsapp font-black uppercase tracking-widest">{new Date(reminder.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                               <p className="text-sm font-bold text-foreground mb-0.5">{new Date(reminder.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+                               <p className="text-[10px] text-primary font-black uppercase tracking-widest">{new Date(reminder.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                             </div>
                           </div>
                         </td>
@@ -182,9 +181,9 @@ export default function Reminders() {
                         {/* Client Info */}
                         <td className="px-6 py-5">
                           <div className="flex flex-col">
-                             <p className="font-bold text-white text-sm mb-1">{reminder.lead.name}</p>
-                             <div className="flex items-center text-[10px] font-bold text-slate-500 tracking-wider font-mono">
-                                <Phone className="w-3 h-3 mr-1.5 text-whatsapp" />
+                             <p className="font-bold text-foreground text-sm mb-1">{reminder.lead.name}</p>
+                             <div className="flex items-center text-[10px] font-bold text-muted-foreground tracking-wider font-mono">
+                                <Phone className="w-3 h-3 mr-1.5 text-primary" />
                                 {reminder.lead.phone}
                              </div>
                           </div>
@@ -192,28 +191,28 @@ export default function Reminders() {
 
                         {/* Note */}
                         <td className="px-6 py-5">
-                           <div className="bg-cyber-900/50 p-3 rounded-xl border border-white/5 text-xs text-slate-300 italic max-w-sm font-medium leading-relaxed">
-                              "{reminder.note}"
-                           </div>
+                            <div className="bg-background/50 p-3 rounded-lg border border-border text-xs text-muted-foreground max-w-sm font-medium leading-relaxed">
+                               "{reminder.note}"
+                            </div>
                         </td>
 
                         {/* Actions */}
                         <td className="px-6 py-5 text-right">
                            <div className="flex items-center justify-end space-x-2">
-                             <button
-                               onClick={() => navigate(`/sales/leads?search=${encodeURIComponent(reminder.lead.name)}`)}
-                               className="p-2 rounded-xl text-slate-500 hover:text-white hover:bg-white/10 transition-all border border-transparent hover:border-white/10"
-                               title="View Lead Details"
-                             >
-                                <ExternalLink className="w-4 h-4" />
-                             </button>
-                             <button
-                               onClick={() => navigate(`/sales/messages/${reminder.leadId}`)}
-                               className="p-2 rounded-xl text-whatsapp hover:text-cyber-900 hover:bg-whatsapp transition-all border border-transparent hover:shadow-[0_0_15px_rgba(37,211,102,0.4)]"
-                               title="Start Chat"
-                             >
-                                <MessageSquare className="w-4 h-4" />
-                             </button>
+                              <button
+                                onClick={() => navigate(`/sales/leads?search=${encodeURIComponent(reminder.lead.name)}`)}
+                                className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all border border-transparent hover:border-border"
+                                title="View Lead Details"
+                              >
+                                 <ExternalLink className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={() => navigate(`/sales/messages/${reminder.leadId}`)}
+                                className="p-2 rounded-lg text-primary hover:text-primary-foreground hover:bg-primary transition-all border border-transparent shadow-none"
+                                title="Start Chat"
+                              >
+                                 <MessageSquare className="w-4 h-4" />
+                              </button>
                            </div>
                         </td>
                       </tr>

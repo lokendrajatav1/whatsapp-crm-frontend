@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Lock, ArrowRight, MessageSquare, Loader2 } from 'lucide-react';
+import { Mail, Lock, ArrowRight, MessageSquare, Loader2, Eye, EyeOff } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../lib/api';
 import { useAuthStore } from '../store/auth';
@@ -8,6 +8,7 @@ import { useAuthStore } from '../store/auth';
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   
@@ -27,8 +28,6 @@ export default function Login() {
          navigate('/sales/dashboard', { replace: true });
        } else if (role === 'ACCOUNT_MANAGER') {
          navigate('/am/dashboard', { replace: true });
-       } else if (role === 'FINANCE') {
-         navigate('/finance/dashboard', { replace: true });
        }
     }
   }, [isAuthenticated, user, navigate]);
@@ -53,8 +52,6 @@ export default function Login() {
         navigate('/sales/dashboard');
       } else if (role === 'ACCOUNT_MANAGER') {
         navigate('/am/dashboard');
-      } else if (role === 'FINANCE') {
-        navigate('/finance/dashboard');
       } else {
         navigate('/');
       }
@@ -66,22 +63,22 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-cyber-900 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-background relative overflow-hidden">
       {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-whatsapp/10 rounded-full blur-[100px] -z-10"></div>
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[100px] -z-10"></div>
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-accent/5 rounded-full blur-[100px] -z-10"></div>
 
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-md glass p-10 rounded-3xl border border-white/10"
+        className="w-full max-w-md bg-card p-10 rounded-lg border border-border"
       >
         <div className="text-center mb-10">
-          <div className="inline-flex p-3 bg-whatsapp/10 rounded-2xl mb-6">
-            <MessageSquare className="w-8 h-8 text-whatsapp" />
+          <div className="inline-flex p-3 bg-primary/10 rounded-lg mb-6">
+            <MessageSquare className="w-8 h-8 text-primary" />
           </div>
-          <h2 className="text-3xl font-heading font-bold text-white mb-2">Welcome Back</h2>
-          <p className="text-gray-400">Log in to manage your WhatsApp leads.</p>
+          <h2 className="text-3xl font-heading font-black text-foreground mb-2 uppercase tracking-tighter">Welcome Back</h2>
+          <p className="text-muted-foreground font-bold text-xs uppercase tracking-widest leading-none">Command Center Authorization</p>
         </div>
 
         {error && (
@@ -92,45 +89,52 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-300 ml-1">Email Address</label>
+            <label className="text-sm font-medium text-muted-foreground ml-1">Email Address</label>
             <div className="relative group">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-whatsapp transition-colors" />
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
               <input 
                 type="email" 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
                 required
-                className="w-full bg-cyber-900/50 border border-white/5 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-whatsapp/20 focus:border-whatsapp/30 transition-all"
+                className="w-full bg-muted/30 border border-border rounded-lg py-2 pl-12 pr-4 text-foreground placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm h-10"
               />
             </div>
           </div>
 
           <div className="space-y-2">
             <div className="flex justify-between items-center ml-1">
-              <label className="text-sm font-medium text-gray-300">Password</label>
-              <a href="#" className="text-xs text-whatsapp hover:underline">Forgot?</a>
+              <label className="text-sm font-medium text-muted-foreground">Password</label>
+              <a href="#" className="text-xs text-primary hover:underline">Forgot?</a>
             </div>
-            <div className="relative group">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-whatsapp transition-colors" />
+             <div className="relative group">
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
               <input 
-                type="password" 
+                type={showPassword ? "text" : "password"} 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full bg-cyber-900/50 border border-white/5 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-whatsapp/20 focus:border-whatsapp/30 transition-all"
+                className="w-full bg-muted/30 border border-border rounded-lg py-2 pl-12 pr-12 text-foreground placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm h-10"
               />
+              <button 
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-1.5 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
             </div>
           </div>
 
-          <button 
+           <button 
             disabled={loading}
-            className="w-full bg-whatsapp text-cyber-900 font-bold py-4 rounded-xl flex items-center justify-center group hover:shadow-[0_0_20px_rgba(37,211,102,0.3)] transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-primary text-primary-foreground font-black py-2 rounded-lg flex items-center justify-center group transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed uppercase text-[11px] tracking-[0.2em] h-10 shadow-none mt-2"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
               <>
-                Sign In
+                Identify Workspace
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </>
             )}
@@ -138,9 +142,9 @@ export default function Login() {
         </form>
 
         <div className="mt-8 text-center">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             Don't have an account? 
-            <Link to="/register" className="text-whatsapp font-semibold ml-1 hover:underline">Create for free</Link>
+            <Link to="/register" className="text-primary font-semibold ml-1 hover:underline">Create for free</Link>
           </p>
         </div>
       </motion.div>

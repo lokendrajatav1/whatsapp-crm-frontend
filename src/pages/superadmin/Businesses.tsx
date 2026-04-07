@@ -82,21 +82,21 @@ export default function Businesses() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-20 max-w-6xl mx-auto">
-      <div className="flex items-center justify-between border-b border-white/5 pb-10">
+      <div className="flex items-center justify-between border-b border-border pb-10">
         <div>
            <div className="flex items-center space-x-3 mb-2">
-             <h2 className="text-4xl font-heading font-black text-white flex items-center italic uppercase tracking-tighter">
+             <h2 className="text-4xl font-heading font-black text-foreground flex items-center uppercase tracking-tighter">
                Agency <span className="text-cyan-accent ml-2">Directory</span>
              </h2>
              <div className="px-3 py-1 bg-cyan-accent/10 rounded-full border border-cyan-accent/20">
                 <span className="text-[10px] font-black text-cyan-accent uppercase tracking-widest">{businesses.length} ACTIVE TENANTS</span>
              </div>
            </div>
-           <p className="text-gray-500 font-bold uppercase text-[10px] tracking-[0.2em] opacity-60">Global Cloud Infrastructure • Tenant Isolation Monitoring</p>
+           <p className="text-muted-foreground font-bold uppercase text-[10px] tracking-[0.2em] opacity-60">Global Cloud Infrastructure • Tenant Isolation Monitoring</p>
         </div>
         <button 
            onClick={() => setIsModaling(true)}
-           className="flex items-center space-x-3 bg-gradient-to-r from-cyan-accent to-blue-500 px-8 py-4 rounded-3xl text-cyber-900 font-black hover:shadow-[0_0_25px_rgba(40,255,255,0.4)] transition-all active:scale-95 shadow-xl uppercase text-xs tracking-widest shrink-0"
+           className="flex items-center space-x-3 bg-gradient-to-r from-cyan-accent to-blue-500 px-8 py-4 rounded-3xl text-primary-foreground font-black hover:shadow-[0_0_25px_rgba(40,255,255,0.4)] transition-all active:scale-95 shadow-xl uppercase text-xs tracking-widest shrink-0"
         >
           <Building2 className="w-5 h-5" />
           <span>New Agency</span>
@@ -110,7 +110,7 @@ export default function Businesses() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: i * 0.05 }}
-            className="glass rounded-[40px] border border-white/5 p-8 relative group overflow-hidden bg-white/[0.01] hover:bg-white/[0.04] transition-all hover:border-cyan-accent/30 shadow-2xl"
+            className="glass rounded-[40px] border border-border p-8 relative group overflow-hidden bg-white/[0.01] hover:bg-white/[0.04] transition-all hover:border-cyan-accent/30 shadow-2xl"
           >
              <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Building2 className="w-24 h-24" />
@@ -120,29 +120,29 @@ export default function Businesses() {
                <div className={`p-4 rounded-3xl bg-cyan-accent/10 border border-cyan-accent/10 text-cyan-accent shadow-inner`}>
                   <Database className="w-6 h-6" />
                </div>
-               <span className={`px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${biz.subscription?.plan === 'FREE' ? 'bg-white/5 text-gray-500 border-white/5' : 'bg-whatsapp/10 text-whatsapp border-whatsapp/20 animate-pulse'}`}>
+               <span className={`px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${biz.subscription?.plan === 'FREE' ? 'bg-muted/50 text-muted-foreground border-border' : 'bg-primary/10 text-primary border-whatsapp/20 animate-pulse'}`}>
                   {biz.subscription?.plan || 'N/A'} Plan
                </span>
              </div>
 
-             <h3 className="text-2xl font-black text-white italic group-hover:text-cyan-accent transition-colors truncate pr-8">{biz.name}</h3>
+             <h3 className="text-2xl font-black text-foreground group-hover:text-cyan-accent transition-colors truncate pr-8">{biz.name}</h3>
              <p className="text-[10px] text-gray-600 font-black uppercase tracking-widest mt-1">Tenant ID: {biz.id.split('-')[0]}</p>
 
              <div className="grid grid-cols-2 gap-4 mt-8">
-                <div className="p-4 bg-white/5 rounded-3xl border border-white/5 text-center">
-                   <p className="text-xl font-black text-white">{biz._count.users}</p>
-                   <p className="text-[10px] text-gray-500 font-bold uppercase tracking-tighter">Agents</p>
+                <div className="p-4 bg-muted/50 rounded-3xl border border-border text-center">
+                   <p className="text-xl font-black text-foreground">{biz._count.users}</p>
+                   <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-tighter">Agents</p>
                 </div>
-                <div className="p-4 bg-white/5 rounded-3xl border border-white/5 text-center">
-                   <p className="text-xl font-black text-white">{biz._count.leads}</p>
-                   <p className="text-[10px] text-gray-500 font-bold uppercase tracking-tighter">Leads</p>
+                <div className="p-4 bg-muted/50 rounded-3xl border border-border text-center">
+                   <p className="text-xl font-black text-foreground">{biz._count.leads}</p>
+                   <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-tighter">Leads</p>
                 </div>
              </div>
 
              <div className="flex items-center space-x-3 mt-8">
                 <button 
                   onClick={() => openConfig(biz)}
-                  className="flex-1 bg-white/5 border border-white/5 py-4 rounded-3xl text-[10px] font-black uppercase tracking-widest text-white hover:bg-white/10 transition-all flex items-center justify-center space-x-2"
+                  className="flex-1 bg-muted/50 border border-border py-4 rounded-3xl text-[10px] font-black uppercase tracking-widest text-foreground hover:bg-white/10 transition-all flex items-center justify-center space-x-2"
                 >
                    <Settings className="w-4 h-4 text-cyan-accent" />
                    <span>Configure API</span>
@@ -163,36 +163,36 @@ export default function Businesses() {
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
              <motion.div 
                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-               className="absolute inset-0 bg-cyber-900/95 backdrop-blur-xl" 
+               className="absolute inset-0 bg-background/95 backdrop-blur-xl" 
                onClick={() => setIsModaling(false)}
             />
             <motion.div 
               initial={{ scale: 0.9, opacity: 0, y: 30 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 30 }}
-              className="relative w-full max-w-xl glass rounded-[50px] border border-white/10 shadow-2xl p-12 space-y-10"
+              className="relative w-full max-w-xl glass rounded-[50px] border border-border shadow-2xl p-12 space-y-10"
             >
                <div className="flex items-center space-x-4">
-                  <div className="p-5 bg-gradient-to-br from-cyan-accent to-blue-500 rounded-3xl text-cyber-900 shadow-lg">
+                  <div className="p-5 bg-gradient-to-br from-cyan-accent to-blue-500 rounded-3xl text-primary-foreground shadow-lg">
                     <ShieldCheck className="w-10 h-10" />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-black text-white">Onboard Business</h3>
-                    <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.3em]">Initialize Multi-Tenant Workspace</p>
+                    <h3 className="text-3xl font-black text-foreground">Onboard Business</h3>
+                    <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.3em]">Initialize Multi-Tenant Workspace</p>
                   </div>
                </div>
 
                <div className="grid grid-cols-1 gap-6">
                  <div className="space-y-2 group">
                    <div className="flex items-center justify-between ml-1">
-                      <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest flex items-center">
+                      <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest flex items-center">
                         <Building2 className="w-3 h-3 mr-2" /> Business Identity
                       </label>
                    </div>
                    <input 
                       type="text" 
                       placeholder="Company Name (e.g. Acme Corp)"
-                      className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-bold placeholder-gray-700"
+                      className="w-full bg-muted/50 border border-border rounded-3xl p-5 text-foreground focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-bold placeholder-gray-700"
                       value={newBusiness.name}
                       onChange={e => setNewBusiness({ ...newBusiness, name: e.target.value })}
                    />
@@ -200,25 +200,25 @@ export default function Businesses() {
 
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                       <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 flex items-center">
+                       <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 flex items-center">
                         <Mail className="w-3 h-3 mr-2" /> Owner Email
                       </label>
                        <input 
                         type="email" 
                         placeholder="admin@business.com"
-                        className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-bold placeholder-gray-700"
+                        className="w-full bg-muted/50 border border-border rounded-3xl p-5 text-foreground focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-bold placeholder-gray-700"
                         value={newBusiness.ownerEmail}
                         onChange={e => setNewBusiness({ ...newBusiness, ownerEmail: e.target.value })}
                        />
                     </div>
                     <div className="space-y-2">
-                       <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 flex items-center">
+                       <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 flex items-center">
                         <Key className="w-3 h-3 mr-2" /> Initial Key
                       </label>
                        <input 
                         type="password" 
                         placeholder="Secret123!"
-                        className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-bold placeholder-gray-700"
+                        className="w-full bg-muted/50 border border-border rounded-3xl p-5 text-foreground focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-bold placeholder-gray-700"
                         value={newBusiness.ownerPassword}
                         onChange={e => setNewBusiness({ ...newBusiness, ownerPassword: e.target.value })}
                        />
@@ -226,13 +226,13 @@ export default function Businesses() {
                  </div>
 
                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Subscription Provisioning</label>
+                    <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1">Subscription Provisioning</label>
                     <div className="flex space-x-3">
                        {['FREE', 'BASIC', 'PRO', 'ENTERPRISE'].map(p => (
                          <button 
                            key={p}
                            onClick={() => setNewBusiness({ ...newBusiness, plan: p })}
-                           className={`flex-1 py-4 rounded-2xl text-[8px] font-black border transition-all ${newBusiness.plan === p ? 'bg-cyan-accent/20 border-cyan-accent text-cyan-accent' : 'bg-white/5 border-white/5 text-gray-600 hover:text-gray-400'}`}
+                           className={`flex-1 py-4 rounded-2xl text-[8px] font-black border transition-all ${newBusiness.plan === p ? 'bg-cyan-accent/20 border-cyan-accent text-cyan-accent' : 'bg-muted/50 border-border text-gray-600 hover:text-muted-foreground'}`}
                          >
                            {p}
                          </button>
@@ -244,13 +244,13 @@ export default function Businesses() {
                <div className="flex space-x-6 pt-4">
                   <button 
                      onClick={() => setIsModaling(false)}
-                     className="flex-1 px-4 py-5 rounded-[25px] bg-white/5 text-gray-500 font-black hover:bg-white/10 transition-all uppercase text-[10px] tracking-widest border border-white/5"
+                     className="flex-1 px-4 py-5 rounded-[25px] bg-muted/50 text-muted-foreground font-black hover:bg-white/10 transition-all uppercase text-[10px] tracking-widest border border-border"
                   >
                     Discard
                   </button>
                   <button 
                      onClick={handleCreate}
-                     className="flex-1 px-4 py-5 rounded-[25px] bg-cyan-accent text-cyber-900 font-black hover:shadow-[0_0_30px_rgba(40,255,255,0.4)] transition-all uppercase text-[10px] tracking-[0.2em] active:scale-95 shadow-xl"
+                     className="flex-1 px-4 py-5 rounded-[25px] bg-cyan-accent text-primary-foreground font-black hover:shadow-[0_0_30px_rgba(40,255,255,0.4)] transition-all uppercase text-[10px] tracking-[0.2em] active:scale-95 shadow-xl"
                   >
                     Deploy Tenant
                   </button>
@@ -263,46 +263,46 @@ export default function Businesses() {
            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
               <motion.div 
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="absolute inset-0 bg-cyber-900/95 backdrop-blur-xl" 
+                className="absolute inset-0 bg-background/95 backdrop-blur-xl" 
                 onClick={() => setIsConfigModaling(false)}
              />
              <motion.div 
                initial={{ scale: 0.9, opacity: 0 }}
                animate={{ scale: 1, opacity: 1 }}
                exit={{ scale: 0.9, opacity: 0 }}
-               className="relative w-full max-w-lg glass rounded-[40px] border border-white/10 shadow-2xl p-10 space-y-8"
+               className="relative w-full max-w-lg glass rounded-[40px] border border-border shadow-2xl p-10 space-y-8"
              >
                 <div className="flex items-center justify-between">
-                   <h3 className="text-2xl font-black text-white italic">WhatsApp Engine: {selectedBiz?.name}</h3>
-                   <button onClick={() => setIsConfigModaling(false)} className="text-gray-500 hover:text-white"><X /></button>
+                   <h3 className="text-2xl font-black text-foreground">WhatsApp Engine: {selectedBiz?.name}</h3>
+                   <button onClick={() => setIsConfigModaling(false)} className="text-muted-foreground hover:text-foreground"><X /></button>
                 </div>
 
                 <div className="space-y-6">
                    <div className="space-y-2">
-                      <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest pl-1">Phone Number ID</label>
+                      <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest pl-1">Phone Number ID</label>
                       <input 
                         type="text" 
-                        className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:ring-2 focus:ring-cyan-accent/20 outline-none transition-all font-mono text-sm"
+                        className="w-full bg-muted/50 border border-border rounded-3xl p-5 text-foreground focus:ring-2 focus:ring-cyan-accent/20 outline-none transition-all font-mono text-sm"
                         value={waConfig.phoneNumberId}
                         onChange={e => setWaConfig({ ...waConfig, phoneNumberId: e.target.value })}
                         placeholder="10928374..."
                       />
                    </div>
                    <div className="space-y-2">
-                      <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest pl-1">System Access Token</label>
+                      <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest pl-1">System Access Token</label>
                       <textarea 
                         rows={4}
-                        className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:ring-2 focus:ring-cyan-accent/20 outline-none transition-all font-mono text-xs"
+                        className="w-full bg-muted/50 border border-border rounded-3xl p-5 text-foreground focus:ring-2 focus:ring-cyan-accent/20 outline-none transition-all font-mono text-xs"
                         value={waConfig.accessToken}
                         onChange={e => setWaConfig({ ...waConfig, accessToken: e.target.value })}
                         placeholder="EAAB..."
                       />
                    </div>
                    <div className="space-y-2">
-                      <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest pl-1">Webhook Verify Token</label>
+                      <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest pl-1">Webhook Verify Token</label>
                       <input 
                         type="text" 
-                        className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:ring-2 focus:ring-cyan-accent/20 outline-none transition-all font-mono text-sm"
+                        className="w-full bg-muted/50 border border-border rounded-3xl p-5 text-foreground focus:ring-2 focus:ring-cyan-accent/20 outline-none transition-all font-mono text-sm"
                         value={waConfig.webhookToken}
                         onChange={e => setWaConfig({ ...waConfig, webhookToken: e.target.value })}
                         placeholder="my_secret_verify_token"
@@ -312,7 +312,7 @@ export default function Businesses() {
 
                 <button 
                    onClick={handleSaveConfig}
-                   className="w-full py-5 rounded-[25px] bg-whatsapp text-cyber-900 font-black hover:shadow-[0_0_30px_rgba(37,211,102,0.3)] transition-all uppercase text-[10px] tracking-[0.2em] active:scale-95 shadow-xl flex items-center justify-center space-x-2"
+                   className="w-full py-5 rounded-[25px] bg-primary text-primary-foreground font-black hover:shadow-[0_0_30px_rgba(37,211,102,0.3)] transition-all uppercase text-[10px] tracking-[0.2em] active:scale-95 shadow-xl flex items-center justify-center space-x-2"
                 >
                    <Save className="w-5 h-5" />
                    <span>Hard-link Credentials</span>

@@ -42,7 +42,7 @@ export default function Health() {
   }, [healthData]);
 
   const metrics = [
-    { label: 'API Connection', status: healthData ? 'Healthy' : 'Connecting...', color: 'text-whatsapp', bg: 'bg-whatsapp/10', icon: Wifi, value: '100% online' },
+    { label: 'API Connection', status: healthData ? 'Healthy' : 'Connecting...', color: 'text-primary', bg: 'bg-primary/10', icon: Wifi, value: '100% online' },
     { label: 'Database Core', status: healthData?.db === 'connected' ? 'All good' : 'Checking...', color: 'text-cyan-accent', bg: 'bg-cyan-accent/10', icon: Database, value: 'Low latency' },
     { label: 'Platform Pulse', status: healthData ? 'Processing' : 'Standby', color: 'text-blue-400', bg: 'bg-blue-400/10', icon: Cpu, value: 'Active' },
     { label: 'Server Memory', status: 'Stable', color: 'text-amber-400', bg: 'bg-amber-400/10', icon: HardDrive, value: 'Optimal' },
@@ -52,15 +52,15 @@ export default function Health() {
     <div className="space-y-6 animate-in fade-in duration-700 pb-20 max-w-5xl mx-auto">
       <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
         <div>
-           <h2 className="text-2xl font-heading font-black text-white mb-1 flex items-center">
-             <ShieldCheck className="w-7 h-7 text-whatsapp mr-3" />
+           <h2 className="text-2xl font-heading font-black text-foreground mb-1 flex items-center">
+             <ShieldCheck className="w-7 h-7 text-primary mr-3" />
              System Status
           </h2>
-           <p className="text-gray-500 font-bold uppercase text-[9px] tracking-[0.2em]">Checking how our platform is doing under the hood.</p>
+           <p className="text-muted-foreground font-bold uppercase text-[9px] tracking-[0.2em]">Checking how our platform is doing under the hood.</p>
         </div>
-        <div className="flex items-center space-x-3 bg-white/5 px-5 py-2 rounded-xl border border-white/5 shadow-inner">
-           <Clock className="w-3.5 h-3.5 text-gray-500" />
-           <span className="text-[9px] font-black text-gray-400 tracking-widest uppercase">Platform is alive: {uptimeStr}</span>
+        <div className="flex items-center space-x-3 bg-muted/50 px-5 py-2 rounded-xl border border-border shadow-inner">
+           <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+           <span className="text-[9px] font-black text-muted-foreground tracking-widest uppercase">Platform is alive: {uptimeStr}</span>
         </div>
       </div>
 
@@ -71,16 +71,16 @@ export default function Health() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="glass p-6 rounded-2xl border border-white/5 relative overflow-hidden group hover:border-whatsapp/30 transition-all cursor-default"
+            className="glass p-6 rounded-2xl border border-border relative overflow-hidden group hover:border-whatsapp/30 transition-all cursor-default"
           >
              <div className="flex items-center justify-between mb-4">
                 <div className={`p-3 rounded-xl ${metric.bg} ${metric.color}`}>
                    <metric.icon className="w-5 h-5" />
                 </div>
-                <div className={`h-1.5 w-1.5 rounded-full ${healthData ? 'bg-whatsapp' : 'bg-amber-500'} animate-ping`}></div>
+                <div className={`h-1.5 w-1.5 rounded-full ${healthData ? 'bg-primary' : 'bg-amber-500'} animate-ping`}></div>
              </div>
-             <h3 className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-0.5">{metric.label}</h3>
-             <p className="text-xl font-black text-white italic">{metric.status}</p>
+             <h3 className="text-[9px] font-black text-muted-foreground uppercase tracking-widest mb-0.5">{metric.label}</h3>
+             <p className="text-xl font-black text-foreground">{metric.status}</p>
              <div className="mt-3 flex items-center justify-between text-[9px] font-bold text-gray-600 uppercase tracking-tighter">
                 <span>Reading: {metric.value}</span>
                 <span className={metric.color}>Live now</span>
@@ -90,11 +90,11 @@ export default function Health() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-         <div className="lg:col-span-2 glass rounded-3xl border border-white/5 p-8 relative overflow-hidden">
+         <div className="lg:col-span-2 glass rounded-3xl border border-border p-8 relative overflow-hidden">
             <div className="flex items-center justify-between mb-6">
                <div>
-                  <h3 className="text-xl font-black text-white italic">Activity Levels</h3>
-                  <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">Platform-wide usage over time (Requests/sec)</p>
+                  <h3 className="text-xl font-black text-foreground">Activity Levels</h3>
+                  <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-widest mt-0.5">Platform-wide usage over time (Requests/sec)</p>
                </div>
                <Activity className="w-8 h-8 text-cyan-accent opacity-20" />
             </div>
@@ -120,23 +120,23 @@ export default function Health() {
             </div>
          </div>
 
-         <div className="glass rounded-3xl border border-white/5 p-6 space-y-6 relative overflow-hidden">
+         <div className="glass rounded-3xl border border-border p-6 space-y-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-6 opacity-5">
                <Server className="w-20 h-20" />
             </div>
             
             <div>
-               <h3 className="text-lg font-black text-white mb-4">Platform Locations</h3>
+               <h3 className="text-lg font-black text-foreground mb-4">Platform Locations</h3>
                <div className="space-y-4">
                   {[
-                    { name: 'Primary Hub', traffic: 'High', color: 'text-whatsapp' },
+                    { name: 'Primary Hub', traffic: 'High', color: 'text-primary' },
                     { name: 'Secondary Wing', traffic: 'Medium', color: 'text-blue-400' },
-                    { name: 'Safety Mirror', traffic: 'Low', color: 'text-gray-500' },
+                    { name: 'Safety Mirror', traffic: 'Low', color: 'text-muted-foreground' },
                   ].map((cluster, i) => (
-                    <div key={i} className="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5">
+                    <div key={i} className="flex items-center justify-between p-4 bg-muted/50 rounded-2xl border border-border">
                        <div>
-                          <p className="text-xs font-bold text-white">{cluster.name}</p>
-                          <p className="text-[7px] font-black text-gray-500 uppercase tracking-widest mt-0.5">Global Relay Node</p>
+                          <p className="text-xs font-bold text-foreground">{cluster.name}</p>
+                          <p className="text-[7px] font-black text-muted-foreground uppercase tracking-widest mt-0.5">Global Relay Node</p>
                        </div>
                        <span className={`text-[9px] font-black ${cluster.color} uppercase tracking-tighter`}>{cluster.traffic} load</span>
                     </div>
@@ -149,7 +149,7 @@ export default function Health() {
                 fetchHealth();
                 toast.success('System re-verified!');
               }}
-              className="w-full py-4 rounded-2xl bg-white/5 text-[9px] font-black uppercase tracking-[0.2em] text-gray-300 hover:bg-white/10 hover:text-white transition-all border border-white/5 shadow-lg"
+              className="w-full py-4 rounded-2xl bg-muted/50 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground hover:bg-white/10 hover:text-foreground transition-all border border-border shadow-lg"
             >
                Re-scan System
             </button>
@@ -162,8 +162,8 @@ export default function Health() {
                <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-               <h4 className="text-sm text-white font-black italic">Any Hiccups?</h4>
-               <p className="text-[11px] text-gray-500 font-medium mt-0.5">
+               <h4 className="text-sm text-foreground font-black">Any Hiccups?</h4>
+               <p className="text-[11px] text-muted-foreground font-medium mt-0.5">
                  {healthData?.db === 'connected' ? "We haven't noticed any issues in the last 72 hours. Everything is smooth!" : "Database connection issues detected. We're on it!"}
                </p>
             </div>

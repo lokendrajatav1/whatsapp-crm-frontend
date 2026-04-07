@@ -74,11 +74,8 @@ export default function LeadForm({ isOpen, onClose, onSuccess }: LeadFormProps) 
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-cyber-900/80 backdrop-blur-sm"
+          <div
+            className="absolute inset-0 bg-background/60"
             onClick={onClose}
           />
 
@@ -86,17 +83,17 @@ export default function LeadForm({ isOpen, onClose, onSuccess }: LeadFormProps) 
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
-            className="relative w-full max-w-2xl glass rounded-[2.5rem] border border-white/10 shadow-2xl p-10 overflow-hidden"
+            className="relative w-full max-w-2xl bg-card rounded-lg border border-border shadow-none p-10 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between mb-8 border-b border-white/5 pb-6">
+            <div className="flex items-center justify-between mb-8 border-b border-border pb-6">
               <div>
-                <h3 className="text-3xl font-black text-white italic uppercase tracking-tighter">New <span className="text-whatsapp">Acquisition</span></h3>
-                <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest mt-1">Manual lead entry — CRM Module 1</p>
+                <h3 className="text-3xl font-black text-foreground uppercase tracking-tighter">New <span className="text-primary">Acquisition</span></h3>
+                <p className="text-muted-foreground text-[10px] font-black uppercase tracking-widest mt-1">Manual lead entry — CRM Module 1</p>
               </div>
               <button
                 onClick={onClose}
-                className="p-3 bg-white/5 hover:bg-white/10 rounded-2xl text-gray-500 hover:text-white transition-all shadow-xl border border-white/5"
+                className="p-3 bg-muted/50 hover:bg-white/10 rounded-lg text-muted-foreground hover:text-foreground transition-all shadow-none border border-border"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -106,28 +103,28 @@ export default function LeadForm({ isOpen, onClose, onSuccess }: LeadFormProps) 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Name */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Client Full Name</label>
+                  <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1">Client Full Name</label>
                   <div className="relative group">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-whatsapp transition-colors" />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-primary transition-colors" />
                     <input
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. John Wick"
-                      className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all placeholder-gray-700 font-bold"
+                      className="w-full bg-muted/50 border border-border rounded-lg py-3 pl-12 pr-4 text-foreground focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all placeholder-gray-700 font-bold h-11"
                     />
                   </div>
                 </div>
 
                 {/* Phone — with duplicate detection */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">
+                  <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1">
                     Phone Number
                     {checkingDuplicate && <span className="ml-2 text-slate-600 normal-case">checking...</span>}
                   </label>
                   <div className="relative group">
-                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-whatsapp transition-colors" />
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-primary transition-colors" />
                     <input
                       type="tel"
                       required
@@ -138,10 +135,10 @@ export default function LeadForm({ isOpen, onClose, onSuccess }: LeadFormProps) 
                       }}
                       onBlur={(e) => checkDuplicate(e.target.value)}
                       placeholder="+91 00000 00000"
-                      className={`w-full bg-white/5 border rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:ring-2 transition-all font-mono font-bold ${
+                      className={`w-full bg-muted/50 border rounded-lg py-3 pl-12 pr-4 text-foreground focus:outline-none focus:ring-2 transition-all font-mono font-bold h-11 ${
                         duplicateWarning
                           ? 'border-amber-500/50 focus:ring-amber-500/20'
-                          : 'border-white/5 focus:ring-whatsapp/20'
+                          : 'border-border focus:ring-whatsapp/20'
                       }`}
                     />
                   </div>
@@ -164,30 +161,30 @@ export default function LeadForm({ isOpen, onClose, onSuccess }: LeadFormProps) 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Business Name */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Business Name</label>
+                  <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1">Business Name</label>
                   <div className="relative group">
-                    <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-whatsapp transition-colors" />
+                    <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-primary transition-colors" />
                     <input
                       type="text"
                       value={formData.businessName}
                       onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
                       placeholder="e.g. Acme Corp Int."
-                      className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all placeholder-gray-700 font-bold"
+                      className="w-full bg-muted/50 border border-border rounded-lg py-3 pl-12 pr-4 text-foreground focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all placeholder-gray-700 font-bold h-11"
                     />
                   </div>
                 </div>
 
                 {/* Caller Name */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Caller Name (Optional)</label>
+                  <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1">Caller Name (Optional)</label>
                   <div className="relative group">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-whatsapp transition-colors opacity-50" />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-primary transition-colors opacity-50" />
                     <input
                       type="text"
                       value={formData.callerName}
                       onChange={(e) => setFormData({ ...formData, callerName: e.target.value })}
                       placeholder="e.g. Secret Agent"
-                      className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all placeholder-gray-700 font-bold italic"
+                      className="w-full bg-muted/50 border border-border rounded-lg py-3 pl-12 pr-4 text-foreground focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all placeholder-gray-700 font-bold h-11"
                     />
                   </div>
                 </div>
@@ -195,7 +192,7 @@ export default function LeadForm({ isOpen, onClose, onSuccess }: LeadFormProps) 
 
               {/* Source Tags */}
               <div className="space-y-3">
-                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Lead Source Tag</label>
+                <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1">Lead Source Tag</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
                   {sources.map(s => (
                     <button
@@ -204,8 +201,8 @@ export default function LeadForm({ isOpen, onClose, onSuccess }: LeadFormProps) 
                       onClick={() => setFormData({ ...formData, source: s })}
                       className={`py-2 px-1 rounded-lg text-[9px] font-black uppercase tracking-tighter transition-all border ${
                         formData.source === s
-                          ? 'bg-whatsapp/20 text-whatsapp border-whatsapp shadow-[0_0_15px_#25d36633]'
-                          : 'bg-white/5 text-slate-600 border-white/5 hover:bg-white/10 hover:text-slate-400'
+                          ? 'bg-primary/20 text-primary border-whatsapp shadow-[0_0_15px_#25d36633]'
+                          : 'bg-muted/50 text-slate-600 border-border hover:bg-white/10 hover:text-muted-foreground'
                       }`}
                     >
                       {s}
@@ -218,41 +215,41 @@ export default function LeadForm({ isOpen, onClose, onSuccess }: LeadFormProps) 
                     animate={{ opacity: 1, height: 'auto' }}
                     className="mt-4 relative group"
                   >
-                    <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-whatsapp transition-colors" />
+                    <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-primary transition-colors" />
                     <input
                       type="text"
                       required
                       value={customSource}
                       onChange={(e) => setCustomSource(e.target.value)}
                       placeholder="Specify the custom lead source..."
-                      className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all font-bold text-sm"
+                      className="w-full bg-muted/50 border border-border rounded-lg py-3 pl-12 pr-4 text-foreground focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all font-bold text-sm h-11"
                     />
                   </motion.div>
                 )}
               </div>
 
               {/* Actions */}
-              <div className="pt-4 flex space-x-4">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="flex-1 py-4 text-gray-400 font-bold hover:bg-white/5 rounded-xl transition-all"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="flex-[2] bg-whatsapp text-cyber-900 py-4 rounded-xl font-bold flex items-center justify-center space-x-2 hover:shadow-[0_0_25px_rgba(37,211,102,0.4)] transition-all active:scale-95 disabled:opacity-50"
-                >
-                  {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
-                    <>
-                      <Save className="w-5 h-5" />
-                      <span>Save Lead</span>
-                    </>
-                  )}
-                </button>
-              </div>
+               <div className="pt-4 flex space-x-4">
+                 <button
+                   type="button"
+                   onClick={onClose}
+                   className="flex-1 py-4 text-muted-foreground font-bold hover:bg-muted/50 rounded-lg transition-all"
+                 >
+                   Cancel
+                 </button>
+                 <button
+                   type="submit"
+                   disabled={loading}
+                   className="flex-[2] bg-primary text-primary-foreground py-4 rounded-lg font-bold flex items-center justify-center space-x-2 transition-all active:scale-95 disabled:opacity-50 shadow-none hover:shadow-none"
+                 >
+                   {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
+                     <>
+                       <Save className="w-5 h-5" />
+                       <span>Save Lead</span>
+                     </>
+                   )}
+                 </button>
+               </div>
             </form>
           </motion.div>
         </div>

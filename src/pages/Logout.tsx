@@ -17,9 +17,9 @@ export default function Logout() {
   }, [logout, navigate]);
 
   return (
-    <div className="min-h-screen bg-cyber-900 flex flex-col items-center justify-center space-y-4">
-      <Loader2 className="w-10 h-10 text-whatsapp animate-spin" />
-      <p className="text-slate-400 font-black text-[10px] uppercase tracking-widest animate-pulse">Terminating Session...</p>
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
+      <Loader2 className="w-10 h-10 text-primary animate-spin" />
+      <p className="text-muted-foreground font-black text-[10px] uppercase tracking-widest animate-pulse">Terminating Session...</p>
     </div>
   );
 }

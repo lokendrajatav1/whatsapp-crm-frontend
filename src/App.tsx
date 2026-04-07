@@ -33,7 +33,6 @@ import TLDashboard from './pages/tl/Dashboard';
 import TLLeads from './pages/tl/Leads';
 import TLServices from './pages/tl/Services';
 import TLProjects from './pages/tl/Projects';
-import TLTeam from './pages/tl/Team';
 import TLMessages from './pages/tl/Inbox';
 import TLReminders from './pages/tl/Reminders';
 
@@ -45,20 +44,17 @@ import SalesReminders from './pages/sales/Reminders';
 
 // Account Manager
 import AMDashboard from './pages/am/Dashboard';
+import AMLeads from './pages/am/Leads';
 import AMProjects from './pages/am/Projects';
 import AMMessages from './pages/am/Inbox';
 import AMReminders from './pages/am/Reminders';
 
-// Finance
-import FinanceDashboard from './pages/finance/Dashboard';
-import FinanceInvoices from './pages/finance/Invoices';
-import FinanceProjects from './pages/finance/Projects';
-import FinanceReminders from './pages/finance/Reminders';
+// Finance role has been deprecated. Billing is now handled by Admin and Account Manager.
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-cyber-900 overflow-x-hidden text-slate-200 font-sans selection:bg-whatsapp/30">
+      <div className="min-h-screen bg-background overflow-x-hidden text-foreground font-sans selection:bg-primary/30 transition-colors duration-300">
         <Toaster 
           position="top-right" 
           expand={true} 
@@ -99,6 +95,7 @@ function App() {
                    <Route path="projects" element={<AdminProjects />} />
                    <Route path="invoices" element={<AdminInvoices />} />
                    <Route path="messages" element={<AdminMessages />} />
+                   <Route path="messages/:id" element={<AdminMessages />} />
                    <Route path="reminders" element={<AdminReminders />} />
                    <Route path="settings" element={<AdminSettings />} />
                    <Route path="business" element={<AdminBusiness />} />
@@ -113,8 +110,8 @@ function App() {
                     <Route path="leads" element={<TLLeads />} />
                     <Route path="services" element={<TLServices />} />
                     <Route path="projects" element={<TLProjects />} />
-                    <Route path="team" element={<TLTeam />} />
                     <Route path="messages" element={<TLMessages />} />
+                    <Route path="messages/:id" element={<TLMessages />} />
                     <Route path="reminders" element={<TLReminders />} />
                     <Route index element={<Navigate to="dashboard" replace />} />
                  </Route>
@@ -122,18 +119,12 @@ function App() {
                  {/* Account Manager Specific (Post-Sale) */}
                  <Route path="/am">
                     <Route path="dashboard" element={<AMDashboard />} />
+                    <Route path="leads" element={<AMLeads />} />
                     <Route path="projects" element={<AMProjects />} />
                     <Route path="messages" element={<AMMessages />} />
+                    <Route path="messages/:id" element={<AMMessages />} />
                     <Route path="reminders" element={<AMReminders />} />
-                    <Route index element={<Navigate to="dashboard" replace />} />
-                 </Route>
-
-                 {/* Finance Specific (Billing & Payments) */}
-                 <Route path="/finance">
-                    <Route path="dashboard" element={<FinanceDashboard />} />
-                    <Route path="projects" element={<FinanceProjects />} />
-                    <Route path="invoices" element={<FinanceInvoices />} />
-                    <Route path="reminders" element={<FinanceReminders />} />
+                    <Route path="invoices" element={<AdminInvoices />} />
                     <Route index element={<Navigate to="dashboard" replace />} />
                  </Route>
 

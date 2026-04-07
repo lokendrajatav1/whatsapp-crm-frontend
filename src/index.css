@@ -6,19 +6,42 @@
 
 @layer base {
   :root {
+    --background: 210 20% 98%; /* WhatsApp-style light grey bg */
+    --foreground: 0 0% 0%; /* Pure Black */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 169 100% 25%; /* WhatsApp Primary Teal #008069 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 15% 93%; /* Light grey #e9edef */
+    --secondary-foreground: 0 0% 0%; 
+    --muted: 210 20% 95%; /* Lighter grey #f0f2f5 */
+    --muted-foreground: 0 0% 15%; /* Deep Blackish Grey */
+    --accent: 167 100% 33%; /* WhatsApp Green #00a884 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 205 12% 88%; /* #d1d7db */
+    --input: 205 12% 88%;
+    --ring: 169 100% 25%;
+    --radius: 0.375rem;
+  }
+
+  .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
     --card: 222.2 84% 4.9%;
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 142.1 70.6% 45.3%; /* WhatsApp Green */
+    --primary: 142.1 70.6% 45.3%;
     --primary-foreground: 144.9 80.4% 10%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 188.1 91.2% 41.2%; /* Cyan Accent */
+    --accent: 188.1 91.2% 41.2%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
@@ -33,28 +56,37 @@
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-image: radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.15) 0, transparent 50%),
-                      radial-gradient(at 100% 0%, rgba(37, 211, 102, 0.15) 0, transparent 50%);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+    @apply h-10 rounded-md border-border bg-muted/50 text-sm font-bold !important;
+  }
+
+  button {
+    @apply rounded-md transition-all active:scale-95 !important;
   }
 
   * {
     border-color: hsl(var(--border));
+    box-shadow: none !important;
   }
 }
 
-.glass {
-  @apply bg-cyber-800/40 backdrop-blur-md border border-white/10;
-}
-
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-accent to-whatsapp;
+/* Flat Design Utilities */
+.flat-card {
+  @apply bg-card border border-border rounded-lg shadow-none;
 }
 
 /* Premium Sonner Overrides */
 [data-sonner-toast] {
-  @apply rounded-[1.25rem] border border-white/10 bg-cyber-900/90 backdrop-blur-xl shadow-2xl p-4 !important;
-  font-family: 'Outfit', sans-serif !important;
+  @apply rounded-lg border border-border bg-card p-4 !important;
+  font-family: 'Inter', sans-serif !important;
   letter-spacing: -0.01em;
+  box-shadow: none !important;
+}
+
+.dark [data-sonner-toast] {
+  @apply border-border bg-card !important;
 }
 
 [data-sonner-toast][data-type="success"] {
@@ -66,20 +98,32 @@
 }
 
 [data-sonner-toast] [data-title] {
-  @apply font-black uppercase text-[11px] tracking-widest text-slate-400 mb-1 !important;
+  @apply font-black uppercase text-[11px] tracking-widest text-slate-500 mb-1 !important;
+}
+
+.dark [data-sonner-toast] [data-title] {
+  @apply text-slate-400 !important;
 }
 
 [data-sonner-toast] [data-description] {
-  @apply text-white font-bold text-[13px] !important;
+  @apply text-slate-800 font-bold text-[13px] !important;
+}
+
+.dark [data-sonner-toast] [data-description] {
+  @apply text-white !important;
 }
 
 [data-sonner-toast] [data-close-button] {
-  @apply bg-white/10 border-white/10 hover:bg-white/20 transition-all !important;
+  @apply bg-black/5 border-black/5 hover:bg-black/10 transition-all !important;
   left: auto !important;
   right: 8px !important;
   top: 8px !important;
   transform: none !important;
   opacity: 0.5;
+}
+
+.dark [data-sonner-toast] [data-close-button] {
+  @apply bg-white/10 border-white/10 hover:bg-white/20 !important;
 }
 
 [data-sonner-toast]:hover [data-close-button] {

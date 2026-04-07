@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Users, Plus, Trash2, Mail, Shield, ShieldAlert, Search, Key } from 'lucide-react';
+import { Users, Plus, Trash2, Mail, Shield, ShieldAlert, Search, Key, Loader2, Eye, EyeOff } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../lib/api';
 import { toast } from 'sonner';
@@ -25,9 +25,12 @@ export default function Team() {
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState<'performance' | 'permissions'>('performance');
   
-  const [newAgent, setNewAgent] = useState({ email: '', password: '', role: 'SALES_EXEC' });
+  const [newAgent, setNewAgent] = useState({ name: '', email: '', phone: '', password: '', role: 'SALES_EXEC' });
+  const [isAdding, setIsAdding] = useState(false);
   const [resettingUser, setResettingUser] = useState<User | null>(null);
   const [newPassword, setNewPassword] = useState('');
+  const [showPass, setShowPass] = useState(false);
+  const [showResetPass, setShowResetPass] = useState(false);
 
   const fetchAgents = async () => {
     try {
@@ -51,13 +54,16 @@ export default function Team() {
     }
 
     try {
+      setIsAdding(true);
       await api.post('/users/agents', newAgent);
       toast.success('Team member added successfully');
       fetchAgents();
       setIsModalOpen(false);
-      setNewAgent({ email: '', password: '', role: 'SALES_EXEC' });
+      setNewAgent({ name: '', email: '', phone: '', password: '', role: 'SALES_EXEC' });
     } catch (err: any) {
       toast.error(err.response?.data?.error || 'Failed to add agent');
+    } finally {
+      setIsAdding(false);
     }
   };
 
@@ -103,47 +109,47 @@ export default function Team() {
   );
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-20 max-w-6xl mx-auto p-4">
+    <div className="space-y-8 animate-in fade-in duration-500 pb-20 max-w-[1400px] mx-auto p-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-           <h2 className="text-3xl font-heading font-black text-white mb-2 flex items-center">
-             <Users className="w-9 h-9 text-whatsapp mr-3" />
+           <h2 className="text-3xl font-heading font-black text-foreground mb-2 flex items-center">
+             <Users className="w-9 h-9 text-primary mr-3" />
              Team Performance
           </h2>
-           <p className="text-gray-500 font-bold uppercase text-[10px] tracking-[0.2em]">Audit Personnel Conversion & Revenue Contribution</p>
+           <p className="text-muted-foreground font-bold uppercase text-[10px] tracking-[0.2em]">Audit Personnel Conversion & Revenue Contribution</p>
         </div>
         <button 
            onClick={() => setIsModalOpen(true)}
-           className="flex items-center space-x-2 bg-whatsapp px-6 py-4 rounded-2xl text-cyber-900 font-black hover:shadow-[0_0_20px_rgba(37,211,102,0.3)] transition-all active:scale-95 shadow-xl uppercase text-xs tracking-widest"
+           className="flex items-center space-x-2 bg-primary px-6 py-4 rounded-lg text-primary-foreground font-black transition-all active:scale-95 shadow-none uppercase text-xs tracking-widest"
         >
           <Plus className="w-5 h-5 font-black" />
           <span>Provision Access</span>
         </button>
       </div>
 
-      <div className="glass rounded-[40px] border border-white/5 overflow-hidden shadow-2xl">
-         <div className="p-8 border-b border-white/5 bg-white/[0.02] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-card rounded-lg border border-border overflow-hidden shadow-none">
+         <div className="p-8 border-b border-border bg-muted/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="relative w-full md:w-80">
-               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                <input 
                  type="text" 
                  placeholder="Search by name or email..."
-                 className="w-full bg-cyber-900 border border-white/10 rounded-2xl py-3 pl-12 pr-4 text-xs text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all font-bold placeholder-gray-700 h-12" 
+                 className="w-full bg-background border border-border rounded-lg py-3 pl-12 pr-4 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold placeholder-gray-700 h-12" 
                  value={search}
                  onChange={e => setSearch(e.target.value)}
                />
             </div>
             <div className="flex items-center space-x-4">
-               <div className="flex bg-cyber-900 p-1 rounded-xl border border-white/5">
+               <div className="flex bg-background p-1 rounded-lg border border-border">
                   <button 
                     onClick={() => setActiveTab('performance')}
-                    className={`px-4 py-2 text-[10px] font-black rounded-lg transition-all ${activeTab === 'performance' ? 'text-whatsapp bg-whatsapp/10' : 'text-gray-500 hover:text-white'}`}
+                    className={`px-4 py-2 text-[10px] font-black rounded-lg transition-all ${activeTab === 'performance' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground'}`}
                   >
                     Performance
                   </button>
                   <button 
                     onClick={() => setActiveTab('permissions')}
-                    className={`px-4 py-2 text-[10px] font-black rounded-lg transition-all ${activeTab === 'permissions' ? 'text-whatsapp bg-whatsapp/10' : 'text-gray-500 hover:text-white'}`}
+                    className={`px-4 py-2 text-[10px] font-black rounded-lg transition-all ${activeTab === 'permissions' ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground'}`}
                   >
                     Permissions
                   </button>
@@ -154,54 +160,54 @@ export default function Team() {
          <div className="overflow-x-auto overflow-y-hidden">
             <table className="w-full text-left border-collapse min-w-[800px]">
                <thead>
-                  <tr className="bg-white/[0.01] border-b border-white/5">
-                     <th className="px-8 py-6 text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">Personnel</th>
-                     <th className="px-8 py-6 text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">{activeTab === 'performance' ? 'Role' : 'Access Level Control'}</th>
+                  <tr className="bg-muted/10 border-b border-border">
+                     <th className="px-8 py-6 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Personnel</th>
+                     <th className="px-8 py-6 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{activeTab === 'performance' ? 'Role' : 'Access Level Control'}</th>
                      {activeTab === 'performance' && (
                        <>
-                         <th className="px-8 py-6 text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] text-center">Conversion</th>
-                         <th className="px-8 py-6 text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] text-right">Net Revenue</th>
+                         <th className="px-8 py-6 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-center">Conversion</th>
+                         <th className="px-8 py-6 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Net Revenue</th>
                        </>
                      )}
-                     <th className="px-8 py-6 text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] text-right">Actions</th>
+                     <th className="px-8 py-6 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Actions</th>
                   </tr>
                </thead>
-               <tbody className="divide-y divide-white/[0.02]">
+               <tbody className="divide-y divide-border">
                   {loading ? (
-                    <tr><td colSpan={5} className="p-20 text-center text-gray-600 font-bold italic">Gathering team data...</td></tr>
+                    <tr><td colSpan={5} className="p-20 text-center text-gray-600 font-bold">Gathering team data...</td></tr>
                   ) : filteredAgents.length === 0 ? (
-                    <tr><td colSpan={5} className="p-20 text-center text-gray-700 font-bold italic">No active personnel found</td></tr>
+                    <tr><td colSpan={5} className="p-20 text-center text-gray-700 font-bold">No active personnel found</td></tr>
                   ) : filteredAgents.map((a) => (
                     <motion.tr 
                       key={a.id} 
-                      className="group hover:bg-white/[0.02] transition-colors"
+                      className="group hover:bg-muted/10 transition-colors"
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                     >
                        <td className="px-8 py-6">
                           <div className="flex items-center space-x-5">
-                             <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyber-700 to-cyber-800 flex items-center justify-center text-white font-black border border-white/5 shadow-xl relative overflow-hidden group-hover:border-whatsapp/30 transition-all">
+                             <div className="w-12 h-12 rounded-lg bg-card flex items-center justify-center text-foreground font-black border border-border shadow-none relative overflow-hidden group-hover:border-primary/30 transition-all">
                                 {a.name ? a.name[0]?.toUpperCase() : '?'}
-                                <div className="absolute inset-x-0 bottom-0 h-1 bg-whatsapp/20" />
+                                <div className="absolute inset-x-0 bottom-0 h-1 bg-primary/20" />
                              </div>
                              <div>
-                                <p className="text-sm font-black text-white tracking-tight leading-none mb-1 group-hover:text-whatsapp transition-colors uppercase">{a.name}</p>
-                                <p className="text-[10px] text-gray-500 font-bold tracking-tight">{a.email}</p>
+                                <p className="text-sm font-black text-foreground tracking-tight leading-none mb-1 group-hover:text-primary transition-colors uppercase">{a.name}</p>
+                                <p className="text-[10px] text-muted-foreground font-bold tracking-tight">{a.email}</p>
                              </div>
                           </div>
                        </td>
                        <td className="px-8 py-6">
                           {activeTab === 'performance' ? (
-                            <span className={`px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border border-white/5 ${a.role === 'ADMIN' ? 'bg-amber-400/10 text-amber-500' : 'bg-whatsapp/10 text-whatsapp'}`}>
+                            <span className={`px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border border-border ${a.role === 'ADMIN' ? 'bg-amber-400/10 text-amber-500' : 'bg-primary/10 text-primary'}`}>
                                {a.role.replace('_', ' ')}
                             </span>
                           ) : (
                             <div className="flex space-x-2">
-                              {['SALES_EXEC', 'TEAM_LEADER', 'ACCOUNT_MANAGER', 'FINANCE', ...(user?.role === 'SUPER_ADMIN' ? ['ADMIN'] : [])].map(r => (
+                              {['SALES_EXEC', 'TEAM_LEADER', 'ACCOUNT_MANAGER', ...(user?.role === 'SUPER_ADMIN' ? ['ADMIN'] : [])].map(r => (
                                 <button 
                                   key={r}
                                   onClick={() => handleUpdateRole(a.id, r)}
                                   disabled={a.role === 'ADMIN' && user?.role !== 'SUPER_ADMIN'}
-                                  className={`px-3 py-1.5 rounded-lg text-[8px] font-black border transition-all ${a.role === r ? 'bg-whatsapp text-cyber-900 border-whatsapp' : 'bg-white/5 border-white/5 text-gray-600 hover:text-gray-400'}`}
+                                  className={`px-3 py-1.5 rounded-lg text-[8px] font-black border transition-all ${a.role === r ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted/50 border-border text-gray-600 hover:text-muted-foreground'}`}
                                 >
                                   {r.replace('_', ' ')}
                                 </button>
@@ -214,21 +220,21 @@ export default function Team() {
                            <td className="px-8 py-6">
                               <div className="flex flex-col items-center space-y-2">
                                  <div className="flex items-center space-x-3 w-40">
-                                    <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
                                        <div 
-                                          className={`h-full rounded-full transition-all duration-1000 ${a.conversionRate > 20 ? 'bg-whatsapp shadow-[0_0_10px_#25d366]' : 'bg-blue-400'}`} 
+                                          className={`h-full rounded-full transition-all duration-1000 ${a.conversionRate > 20 ? 'bg-primary' : 'bg-blue-400'}`} 
                                           style={{ width: `${Math.min(100, Math.max(5, a.conversionRate))}%` }} 
                                        />
                                     </div>
-                                    <span className="text-[11px] font-black text-white italic">{a.conversionRate.toFixed(1)}%</span>
+                                    <span className="text-[11px] font-black text-foreground">{a.conversionRate.toFixed(1)}%</span>
                                  </div>
-                                 <p className="text-[9px] text-gray-500 font-bold uppercase tracking-tighter">{a.totalLeads} Total Leads</p>
+                                 <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-tighter">{a.totalLeads} Total Leads</p>
                               </div>
                            </td>
                            <td className="px-8 py-6 text-right">
                               <div className="flex flex-col items-end">
-                                 <p className="text-lg font-black text-white tracking-tight italic">₹{a.totalRevenue.toLocaleString()}</p>
-                                 <p className="text-[9px] text-whatsapp font-black uppercase tracking-tighter">Contribution</p>
+                                 <p className="text-lg font-black text-foreground tracking-tight">₹{a.totalRevenue.toLocaleString()}</p>
+                                 <p className="text-[9px] text-primary font-black uppercase tracking-tighter">Contribution</p>
                               </div>
                            </td>
                          </>
@@ -237,7 +243,7 @@ export default function Team() {
                           <div className="flex items-center justify-end space-x-2">
                              <button 
                                 onClick={() => setResettingUser(a)}
-                                className="p-3 text-gray-500 hover:text-whatsapp bg-white/5 hover:bg-whatsapp/10 rounded-2xl transition-all border border-transparent hover:border-whatsapp/20 shadow-sm"
+                                className="p-3 text-muted-foreground hover:text-primary bg-muted/50 hover:bg-primary/10 rounded-lg transition-all border border-transparent hover:border-primary/20 shadow-none"
                                 title="Reset Password"
                              >
                                 <Key className="w-4 h-4" />
@@ -245,7 +251,7 @@ export default function Team() {
                              {a.role !== 'ADMIN' && (
                                <button 
                                   onClick={() => handleDelete(a.id)}
-                                  className="p-3 text-gray-500 hover:text-red-500 bg-white/5 hover:bg-red-500/10 rounded-2xl transition-all border border-transparent hover:border-red-500/20 shadow-sm"
+                                  className="p-3 text-muted-foreground hover:text-red-500 bg-muted/50 hover:bg-red-500/10 rounded-lg transition-all border border-transparent hover:border-red-500/20 shadow-none"
                                   title="Revoke Access"
                                >
                                   <Trash2 className="w-4 h-4" />
@@ -263,74 +269,112 @@ export default function Team() {
       <AnimatePresence>
         {isModalOpen && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-             <motion.div 
-               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-               className="absolute inset-0 bg-cyber-900/95 backdrop-blur-xl" 
+             <div 
+               className="absolute inset-0 bg-background/80" 
                onClick={() => setIsModalOpen(false)}
             />
             <motion.div 
               initial={{ scale: 0.9, opacity: 0, y: 30 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 30 }}
-              className="relative w-full max-w-lg glass rounded-[50px] border border-white/10 shadow-2xl p-12 space-y-8"
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-card rounded-lg border border-border shadow-none p-6 md:p-10 space-y-6 scrollbar-hide"
+              onClick={(e) => e.stopPropagation()}
             >
                <div className="flex items-center space-x-4">
-                  <div className="p-5 bg-whatsapp/10 rounded-3xl text-whatsapp shadow-lg">
+                  <div className="p-5 bg-primary/10 rounded-lg text-primary shadow-none">
                     <Shield className="w-10 h-10" />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-black text-white italic">Add Personnel</h3>
-                    <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.3em]">Provision Workspace Access</p>
+                    <h3 className="text-3xl font-black text-foreground">Add Personnel</h3>
+                    <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.3em]">Provision Workspace Access</p>
                   </div>
                </div>
 
-               <form onSubmit={handleAddAgent} className="space-y-6">
+                 <form onSubmit={handleAddAgent} className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 flex items-center">
+                         <Users className="w-3 h-3 mr-2" /> Full Name
+                      </label>
+                      <input 
+                         type="text" 
+                         required
+                         placeholder="John Doe"
+                         className="w-full bg-muted/50 border border-border rounded-lg p-3 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold placeholder-gray-700 h-11"
+                         value={newAgent.name}
+                         onChange={e => setNewAgent({...newAgent, name: e.target.value})}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 flex items-center">
+                         <ShieldAlert className="w-3 h-3 mr-2" /> Phone Number
+                      </label>
+                      <input 
+                         type="tel" 
+                         placeholder="+91..."
+                         className="w-full bg-muted/50 border border-border rounded-lg p-3 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold placeholder-gray-700 h-11"
+                         value={newAgent.phone}
+                         onChange={e => setNewAgent({...newAgent, phone: e.target.value})}
+                      />
+                    </div>
+                  </div>
+
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 flex items-center">
+                    <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 flex items-center">
                        <Mail className="w-3 h-3 mr-2" /> Access Identity
                     </label>
                     <input 
                        type="email" 
                        required
                        placeholder="agent@company.com"
-                       className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all font-bold placeholder-gray-700"
+                       className="w-full bg-muted/50 border border-border rounded-lg p-3 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold placeholder-gray-700 h-11"
                        value={newAgent.email}
                        onChange={e => setNewAgent({...newAgent, email: e.target.value})}
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 flex items-center">
-                       <ShieldAlert className="w-3 h-3 mr-2" /> Initial Key
+                    <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 flex items-center">
+                       <Key className="w-3 h-3 mr-2" /> Initial Security Key
                     </label>
-                    <input 
-                       type="password" 
-                       required
-                       placeholder="••••••••"
-                       className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all font-bold placeholder-gray-700"
-                       value={newAgent.password}
-                       onChange={e => setNewAgent({...newAgent, password: e.target.value})}
-                    />
+                    <div className="relative">
+                      <input 
+                         type={showPass ? "text" : "password"} 
+                         required
+                         minLength={8}
+                         placeholder="••••••••"
+                         className="w-full bg-muted/50 border border-border rounded-lg p-3 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold placeholder-gray-700 h-11 pr-12"
+                         value={newAgent.password}
+                         onChange={e => setNewAgent({...newAgent, password: e.target.value})}
+                      />
+                      <button 
+                         type="button"
+                         onClick={() => setShowPass(!showPass)}
+                         className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                         {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-2">Permission Profile</label>
-                    <div className="flex space-x-3">
+                    <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-2">Permission Profile</label>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                        {['SUPER_ADMIN', 'ADMIN'].includes(user?.role || '') ? (
-                          ['SALES_EXEC', 'TEAM_LEADER', 'ACCOUNT_MANAGER', 'FINANCE', ...(user?.role === 'SUPER_ADMIN' ? ['ADMIN'] : [])].map(r => (
+                          ['SALES_EXEC', 'TEAM_LEADER', 'ACCOUNT_MANAGER', ...(user?.role === 'SUPER_ADMIN' ? ['ADMIN'] : [])].map(r => (
                             <button 
                                key={r}
                                type="button"
                                onClick={() => setNewAgent({...newAgent, role: r as any})}
-                               className={`flex-1 py-4 rounded-2xl text-[9px] font-black border transition-all ${newAgent.role === r ? 'bg-whatsapp text-cyber-900 border-whatsapp' : 'bg-white/5 border-white/5 text-gray-600 hover:text-gray-400'}`}
+                               className={`flex-1 py-3 rounded-lg text-[9px] font-black border transition-all ${newAgent.role === r ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted/50 border-border text-gray-600 hover:text-muted-foreground'}`}
                             >
                                {r.replace('_', ' ')}
                             </button>
                           ))
                        ) : (
-                          <div className="w-full bg-whatsapp/10 border border-whatsapp/20 p-4 rounded-2xl flex items-center justify-between">
-                             <span className="text-[10px] font-black text-whatsapp uppercase tracking-widest">LIMITED ACCESS PROVISIONED</span>
-                             <Shield className="w-4 h-4 text-whatsapp" />
+                          <div className="w-full bg-primary/10 border border-primary/20 p-4 rounded-lg flex items-center justify-between">
+                             <span className="text-[10px] font-black text-primary uppercase tracking-widest">LIMITED ACCESS PROVISIONED</span>
+                             <Shield className="w-4 h-4 text-primary" />
                           </div>
                        )}
                     </div>
@@ -340,15 +384,16 @@ export default function Team() {
                      <button 
                         type="button"
                         onClick={() => setIsModalOpen(false)}
-                        className="flex-1 px-4 py-5 rounded-[25px] bg-white/5 text-gray-500 font-black hover:bg-white/10 transition-all uppercase text-[10px] tracking-widest border border-white/5"
+                        className="flex-1 px-4 py-4 rounded-lg bg-muted/50 text-muted-foreground font-black hover:bg-white/10 transition-all uppercase text-[10px] tracking-widest border border-border"
                      >
                        Discard
                      </button>
                      <button 
                         type="submit"
-                        className="flex-1 px-4 py-5 rounded-[25px] bg-whatsapp text-cyber-900 font-black hover:shadow-[0_0_30px_rgba(37,211,102,0.4)] transition-all uppercase text-[10px] tracking-[0.2em] active:scale-95 shadow-xl"
+                        disabled={isAdding}
+                        className="flex-1 px-4 py-4 rounded-lg bg-primary text-primary-foreground font-black transition-all uppercase text-[10px] tracking-[0.2em] active:scale-95 shadow-none disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
                      >
-                       Revoke & Grant
+                       {isAdding ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Revoke & Grant'}
                      </button>
                   </div>
                </form>
@@ -358,53 +403,63 @@ export default function Team() {
 
         {resettingUser && (
           <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
-             <motion.div 
-               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-               className="absolute inset-0 bg-cyber-900/95 backdrop-blur-xl" 
-               onClick={() => setResettingUser(null)}
-            />
+             <div 
+                className="absolute inset-0 bg-background/80" 
+                onClick={() => setResettingUser(null)} 
+             />
             <motion.div 
               initial={{ scale: 0.9, opacity: 0, y: 30 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              className="relative w-full max-w-md glass rounded-[50px] border border-white/10 shadow-2xl p-12 space-y-8"
+              exit={{ scale: 0.9, opacity: 0, y: 30 }}
+              className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-card rounded-lg border border-border shadow-none p-6 md:p-10 space-y-6 scrollbar-hide"
+              onClick={(e) => e.stopPropagation()}
             >
                <div className="flex items-center space-x-4">
-                  <div className="p-5 bg-whatsapp/10 rounded-3xl text-whatsapp shadow-lg">
+                  <div className="p-5 bg-primary/10 rounded-lg text-primary shadow-none">
                     <Key className="w-10 h-10" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-black text-white italic">Reset Password</h3>
-                    <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.3em]">{resettingUser.email}</p>
+                    <h3 className="text-2xl font-black text-foreground">Reset Password</h3>
+                    <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.3em]">{resettingUser.email}</p>
                   </div>
                </div>
 
                <form onSubmit={handleResetPassword} className="space-y-6">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 flex items-center">
+                    <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 flex items-center">
                        <ShieldAlert className="w-3 h-3 mr-2" /> New Security Key
                     </label>
-                    <input 
-                       type="password" 
-                       required
-                       minLength={8}
-                       placeholder="••••••••"
-                       className="w-full bg-white/5 border border-white/5 rounded-3xl p-5 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 transition-all font-bold placeholder-gray-700"
-                       value={newPassword}
-                       onChange={e => setNewPassword(e.target.value)}
-                    />
+                    <div className="relative">
+                      <input 
+                         type={showResetPass ? "text" : "password"} 
+                         required
+                         minLength={8}
+                         placeholder="••••••••"
+                         className="w-full bg-muted/50 border border-border rounded-lg p-5 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold placeholder-gray-700 h-11 pr-14"
+                         value={newPassword}
+                         onChange={e => setNewPassword(e.target.value)}
+                      />
+                      <button 
+                         type="button"
+                         onClick={() => setShowResetPass(!showResetPass)}
+                         className="absolute right-4 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                         {showResetPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="flex space-x-6 pt-4">
                      <button 
                         type="button"
                         onClick={() => setResettingUser(null)}
-                        className="flex-1 px-4 py-5 rounded-[25px] bg-white/5 text-gray-500 font-black hover:bg-white/10 transition-all uppercase text-[10px] tracking-widest border border-white/5"
+                        className="flex-1 px-4 py-5 rounded-lg bg-muted/50 text-muted-foreground font-black hover:bg-white/10 transition-all uppercase text-[10px] tracking-widest border border-border"
                      >
                        Cancel
                      </button>
                      <button 
                         type="submit"
-                        className="flex-1 px-4 py-5 rounded-[25px] bg-whatsapp text-cyber-900 font-black hover:shadow-[0_0_30px_rgba(37,211,102,0.4)] transition-all uppercase text-[10px] tracking-[0.2em] active:scale-95 shadow-xl"
+                        className="flex-1 px-4 py-5 rounded-lg bg-primary text-primary-foreground font-black transition-all uppercase text-[10px] tracking-[0.2em] active:scale-95 shadow-none"
                      >
                        Update Key
                      </button>

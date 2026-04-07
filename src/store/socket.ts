@@ -48,38 +48,34 @@ export const useSocketStore = create<SocketState>((set, get) => ({
     });
 
     socket.on('message:new', (data: any) => {
+      const title = data.leadName ? `Message: ${data.leadName}` : 'New Message';
       useNotificationStore.getState().addNotification({
-        title: 'New Message',
+        title,
         message: data.message.content || 'Media received',
         type: 'info'
       });
-      // Only show if not on the chat page? Or just show always?
-      // For now, show always to ensure user is notified.
-      toast.info('New WhatsApp Message', {
+      toast.info(title, {
         description: data.message.content || 'Media received',
         duration: 4000,
-        action: {
-          label: 'Reply',
-          onClick: () => window.location.href = `/inbox?leadId=${data.leadId}`
-        }
       });
     });
 
     socket.on('lead:assigned', (data: any) => {
       const currentUserId = useAuthStore.getState().user?.id;
       if (data.agentId === currentUserId) {
+        const title = 'Lead Assignment Sync';
+        const message = data.leadName 
+          ? `Operative, you are now managing: ${data.leadName}`
+          : `You have been assigned ${data.count} new lead(s).`;
+
         useNotificationStore.getState().addNotification({
-          title: 'New Lead Assigned',
-          message: `You have been assigned ${data.count} new lead(s).`,
-          type: 'info'
+          title,
+          message,
+          type: 'success'
         });
-        toast.info('New Lead Assigned', {
-          description: `You have been assigned ${data.count} new lead(s).`,
+        toast.success(title, {
+          description: message,
           duration: 6000,
-          action: {
-            label: 'View Leads',
-            onClick: () => window.location.href = '/leads'
-          }
         });
       }
     });

@@ -37,9 +37,10 @@ const TLPanel: React.FC = () => {
         api.get(`/stats/team${query}`),
         api.get('/leads', { params: { unassigned: true } })
       ]);
-      setStats(statsRes.data);
-      setAgents(teamRes.data);
 
+      setStats(statsRes.data);
+      // Ensure only SALES_EXEC are shown in the team list
+      setAgents((teamRes.data || []).filter((u: any) => u.role === 'SALES_EXEC'));
       const allLeads = leadsRes.data?.data || [];
       setUnassignedLeads(allLeads.filter((l: any) => !l.assignedToId).slice(0, 8));
     } catch (err) {
@@ -74,7 +75,7 @@ const TLPanel: React.FC = () => {
   if (loading && !stats) {
     return (
       <div className="h-[calc(100vh-120px)] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-whatsapp animate-spin" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
@@ -90,29 +91,29 @@ const TLPanel: React.FC = () => {
 
   const kpis = [
     { title: 'Total Team Leads', value: stats?.totalLeads ?? '—', icon: Users, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-    { title: 'Conversion Rate', value: `${(stats?.conversionRate || 0).toFixed(1)}%`, icon: BarChart3, color: 'text-whatsapp', bg: 'bg-whatsapp/10' },
+    { title: 'Conversion Rate', value: `${(stats?.conversionRate || 0).toFixed(1)}%`, icon: BarChart3, color: 'text-primary', bg: 'bg-primary/10' },
     { title: 'Active Projects', value: stats?.totalProjects ?? '—', icon: CheckCircle2, color: 'text-purple-500', bg: 'bg-purple-500/10' },
     { title: 'In Progress', value: stats?.inProgressLeads ?? '—', icon: Clock, color: 'text-orange-500', bg: 'bg-orange-500/10' },
   ];
 
   return (
-    <div className="space-y-8 p-4 bg-cyber-900 min-h-screen">
+    <div className="space-y-8 p-4 bg-background min-h-screen">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-b border-white/5 pb-10">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-b border-border pb-10">
         <div className="flex items-center gap-6">
-           <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-whatsapp to-whatsapp-dark flex items-center justify-center font-black text-2xl text-slate-900 shadow-[0_0_30px_#25d36644]">
+           <div className="w-16 h-16 rounded-lg bg-primary flex items-center justify-center font-black text-2xl text-slate-900 border border-border shadow-none">
              TL
            </div>
            <div>
-             <h1 className="text-4xl font-black text-white tracking-tighter mb-1 uppercase italic">Performance <span className="text-whatsapp">Core</span></h1>
-             <p className="text-slate-500 font-bold tracking-widest text-xs uppercase">Team Leader Dashboard • {periods.find(p => p.value === period)?.label} Data</p>
+             <h1 className="text-4xl font-black text-foreground tracking-tighter mb-1 uppercase">Performance <span className="text-primary">Core</span></h1>
+             <p className="text-muted-foreground font-bold tracking-widest text-xs uppercase">Team Leader Dashboard • {periods.find(p => p.value === period)?.label} Data</p>
            </div>
         </div>
         <div className="flex items-center gap-4">
            <div className="text-right">
-              <p className="text-slate-500 text-xs font-black uppercase tracking-widest mb-1">Unassigned Leads</p>
-              <p className={`text-3xl font-black tracking-tight ${unassignedLeads.length > 0 ? 'text-orange-500' : 'text-whatsapp'}`}>
-                {unassignedLeads.length} <span className="text-sm font-bold text-slate-500 uppercase">{unassignedLeads.length > 0 ? 'Alert' : 'Clear'}</span>
+              <p className="text-muted-foreground text-xs font-black uppercase tracking-widest mb-1">Unassigned Leads</p>
+              <p className={`text-3xl font-black tracking-tight ${unassignedLeads.length > 0 ? 'text-orange-500' : 'text-primary'}`}>
+                {unassignedLeads.length} <span className="text-sm font-bold text-muted-foreground uppercase">{unassignedLeads.length > 0 ? 'Alert' : 'Clear'}</span>
               </p>
            </div>
         </div>
@@ -121,14 +122,14 @@ const TLPanel: React.FC = () => {
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {kpis.map((item, idx) => (
-          <div key={idx} className="bg-cyber-800/50 border border-white/5 p-6 rounded-3xl hover:border-whatsapp/30 transition-all group overflow-hidden relative">
-            <div className={`absolute top-0 right-0 w-24 h-24 -mr-12 -mt-12 opacity-5 rounded-full ${item.color.replace('text-', 'bg-')} group-hover:scale-125 transition-transform`} />
+          <div key={idx} className="bg-card border border-border p-6 rounded-lg hover:border-primary/30 transition-all group overflow-hidden relative shadow-none">
+            <div className={`absolute top-0 right-0 w-24 h-24 -mr-12 -mt-12 opacity-5 rounded-lg ${item.color.replace('text-', 'bg-')} transition-transform`} />
             <div className="relative z-10">
-              <div className={`w-12 h-12 ${item.bg} ${item.color} rounded-2xl flex items-center justify-center mb-4`}>
+              <div className={`w-12 h-12 ${item.bg} ${item.color} rounded-lg border border-border flex items-center justify-center mb-4`}>
                 <item.icon className="w-6 h-6" />
               </div>
-              <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">{item.title}</p>
-              <h3 className="text-3xl font-black text-white tracking-tight">{item.value}</h3>
+              <p className="text-muted-foreground text-[10px] font-black uppercase tracking-widest mb-1">{item.title}</p>
+              <h3 className="text-3xl font-black text-foreground tracking-tight">{item.value}</h3>
             </div>
           </div>
         ))}
@@ -137,38 +138,38 @@ const TLPanel: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         {/* Team Agents Leaderboard (real agents) */}
-        <div className="lg:col-span-1 bg-cyber-800/80 rounded-3xl border border-white/5 p-8 backdrop-blur-xl shadow-2xl relative overflow-hidden group">
-           <Trophy className="absolute top-4 right-4 w-12 h-12 rotate-12 opacity-10 text-whatsapp group-hover:scale-110 transition-transform" />
+         <div className="lg:col-span-1 bg-card rounded-lg border border-border p-8 relative overflow-hidden group shadow-none">
+            <Trophy className="absolute top-4 right-4 w-12 h-12 rotate-12 opacity-10 text-primary transition-transform" />
            <div className="flex flex-col gap-4 mb-8">
-              <h2 className="text-xl font-bold text-white flex items-center gap-3">
-                <Trophy className="w-5 h-5 text-whatsapp" /> 
+              <h2 className="text-xl font-bold text-foreground flex items-center gap-3">
+                <Trophy className="w-5 h-5 text-primary" /> 
                 My Team ({agents.length})
               </h2>
-              <div className="flex flex-wrap items-center gap-3 bg-slate-900/50 p-2 rounded-2xl border border-white/5">
+               <div className="flex flex-wrap items-center gap-3 bg-muted/30 p-2 rounded-lg border border-border">
                  {period === 'custom' && (
-                   <div className="flex items-center gap-2 bg-slate-800/80 px-2 py-1 rounded-xl border border-white/10">
+                   <div className="flex items-center gap-2 bg-muted/80 px-2 py-1 rounded-xl border border-border">
                       <input 
                         type="date" 
                         value={customRange.start}
                         onChange={(e) => setCustomRange(p => ({ ...p, start: e.target.value }))}
-                        className="bg-transparent text-[8px] font-black text-white uppercase outline-none w-18"
+                        className="bg-transparent text-[8px] font-black text-foreground uppercase outline-none w-18"
                       />
                       <input 
                         type="date" 
                         value={customRange.end}
                         onChange={(e) => setCustomRange(p => ({ ...p, end: e.target.value }))}
-                        className="bg-transparent text-[8px] font-black text-white uppercase outline-none w-18"
+                        className="bg-transparent text-[8px] font-black text-foreground uppercase outline-none w-18"
                       />
-                      <button onClick={handleCustomApply} className="bg-whatsapp text-slate-900 px-1.5 py-0.5 rounded text-[8px] font-black uppercase">Go</button>
+                      <button onClick={handleCustomApply} className="bg-primary text-slate-900 px-1.5 py-0.5 rounded text-[8px] font-black uppercase">Go</button>
                    </div>
                  )}
                  <select 
                    value={period}
                    onChange={(e) => setPeriod(e.target.value)}
-                   className="bg-slate-800 border border-white/5 rounded-xl py-1.5 px-3 text-[9px] font-black uppercase text-slate-400 focus:outline-none transition-all cursor-pointer"
+                    className="bg-muted border border-border rounded-lg py-1.5 px-3 text-[9px] font-black uppercase text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/20 transition-all cursor-pointer"
                  >
                     {periods.map(p => (
-                      <option key={p.value} value={p.value} className="bg-cyber-900">{p.label}</option>
+                      <option key={p.value} value={p.value} className="bg-background">{p.label}</option>
                     ))}
                  </select>
               </div>
@@ -177,20 +178,20 @@ const TLPanel: React.FC = () => {
              {agents.length === 0 ? (
                <p className="text-slate-600 text-sm text-center py-8 font-black uppercase tracking-widest text-[9px]">No squad data found</p>
              ) : agents.map((agent, i) => (
-               <div key={agent.id} className="flex flex-col gap-3 group/item p-4 rounded-2xl hover:bg-white/[0.03] transition-colors border border-white/5">
+                <div key={agent.id} className="flex flex-col gap-3 p-4 rounded-lg bg-muted/20 hover:bg-muted/40 transition-colors border border-border">
                  <div className="flex items-center justify-between">
                    <div className="flex items-center gap-4">
-                      <div className={`w-10 h-10 rounded-xl font-black flex items-center justify-center text-sm ${i === 0 ? 'bg-whatsapp text-slate-900 shadow-[0_0_15px_#25d36644]' : 'bg-slate-800 text-slate-400'}`}>
+                       <div className={`w-10 h-10 rounded-lg font-black flex items-center justify-center text-sm ${i === 0 ? 'bg-primary text-slate-900 border border-primary/20 shadow-none' : 'bg-card text-muted-foreground border border-border'}`}>
                         {agent.name[0].toUpperCase()}
                       </div>
                       <div>
-                        <h4 className="font-bold text-white text-sm uppercase tracking-tight">{agent.name}</h4>
-                        <p className="text-[9px] text-slate-500 uppercase font-black tracking-widest">{agent.role.replace('_', ' ')}</p>
+                        <h4 className="font-bold text-foreground text-sm uppercase tracking-tight">{agent.name}</h4>
+                        <p className="text-[9px] text-muted-foreground uppercase font-black tracking-widest">{agent.role.replace('_', ' ')}</p>
                       </div>
                    </div>
                     <div className="text-right">
-                       <p className="text-xs font-black text-whatsapp italic">{agent.totalLeads}</p>
-                       <p className="text-[8px] text-slate-500 uppercase font-black font-mono">LEADS</p>
+                       <p className="text-xs font-black text-primary">{agent.totalLeads}</p>
+                       <p className="text-[8px] text-muted-foreground uppercase font-black font-mono">LEADS</p>
                     </div>
                  </div>
                  
@@ -199,27 +200,27 @@ const TLPanel: React.FC = () => {
                        <span>Conversion: {agent.conversionRate.toFixed(1)}%</span>
                        <span>{agent.totalLeads} Leads</span>
                     </div>
-                    <div className="h-1 w-full bg-slate-900 rounded-full overflow-hidden">
-                       <div className={`h-full ${agent.conversionRate > 20 ? 'bg-whatsapp' : 'bg-orange-500'} transition-all duration-1000`} style={{ width: `${agent.conversionRate}%` }} />
-                    </div>
+                     <div className="h-1 w-full bg-muted rounded-lg overflow-hidden border border-border/10">
+                        <div className={`h-full ${agent.conversionRate > 20 ? 'bg-primary' : 'bg-blue-400'} transition-all duration-1000`} style={{ width: `${agent.conversionRate}%` }} />
+                     </div>
                  </div>
                </div>
              ))}
            </div>
            {agents.length > 0 && (
-             <div className="mt-6 p-4 bg-whatsapp/5 rounded-2xl border border-whatsapp/10">
+             <div className="mt-6 p-4 bg-primary/5 rounded-lg border border-primary/10">
                <div className="flex items-center gap-2">
-                 <TrendingUp className="w-4 h-4 text-whatsapp" />
-                 <span className="text-[10px] font-black uppercase tracking-widest text-whatsapp">Team conversion: {(stats?.conversionRate || 0).toFixed(1)}%</span>
+                 <TrendingUp className="w-4 h-4 text-primary" />
+                 <span className="text-[10px] font-black uppercase tracking-widest text-primary">Team conversion: {(stats?.conversionRate || 0).toFixed(1)}%</span>
                </div>
              </div>
            )}
         </div>
 
         {/* Unassigned Lead Queue (real data) */}
-        <div className="lg:col-span-2 bg-cyber-800/50 rounded-3xl border border-white/5 p-8 flex flex-col backdrop-blur-sm">
+         <div className="lg:col-span-2 bg-card rounded-lg border border-border p-8 flex flex-col shadow-none">
            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-xl font-bold text-white flex items-center gap-3">
+              <h2 className="text-xl font-bold text-foreground flex items-center gap-3">
                 <ArrowRightLeft className="w-5 h-5 text-orange-500" />
                 Unassigned Lead Queue
                 {unassignedLeads.length > 0 && (
@@ -233,21 +234,21 @@ const TLPanel: React.FC = () => {
            <div className="space-y-4 flex-1 overflow-y-auto pr-2">
              {unassignedLeads.length === 0 ? (
                <div className="flex flex-col items-center justify-center py-16 opacity-40">
-                 <CheckCircle2 className="w-12 h-12 text-whatsapp mb-4" />
-                 <p className="text-slate-400 font-bold">All leads are assigned!</p>
+                 <CheckCircle2 className="w-12 h-12 text-primary mb-4" />
+                 <p className="text-muted-foreground font-bold">All leads are assigned!</p>
                </div>
              ) : unassignedLeads.map((lead) => (
-               <div key={lead.id} className="group bg-cyber-900/40 hover:bg-cyber-900/80 p-5 rounded-2xl border border-white/5 transition-all flex items-center gap-6 cursor-pointer relative overflow-hidden">
-                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-orange-500/40" />
-                 <div className="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center font-black text-slate-400 shrink-0 text-lg">
-                   {lead.name[0].toUpperCase()}
-                 </div>
+                <div key={lead.id} className="group bg-muted/10 hover:bg-muted/30 p-5 rounded-lg border border-border transition-all flex items-center gap-6 cursor-pointer relative overflow-hidden">
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/40" />
+                  <div className="bg-card border border-border w-12 h-12 rounded-lg flex items-center justify-center font-black text-muted-foreground shrink-0 text-lg">
+                    {lead.name[0].toUpperCase()}
+                  </div>
                  <div className="flex-1">
                     <div className="flex items-center gap-3 mb-1">
-                       <h4 className="font-bold text-white">{lead.name}</h4>
-                       {lead.businessName && <span className="text-[10px] text-slate-500">• {lead.businessName}</span>}
+                       <h4 className="font-bold text-foreground">{lead.name}</h4>
+                       {lead.businessName && <span className="text-[10px] text-muted-foreground">• {lead.businessName}</span>}
                     </div>
-                    <div className="flex items-center gap-4 text-slate-500">
+                    <div className="flex items-center gap-4 text-muted-foreground">
                        <span className="text-[10px] flex items-center gap-1 font-bold uppercase tracking-widest">
                          <MessageSquare className="w-3 h-3" /> {lead.source || 'Direct'}
                        </span>
@@ -259,14 +260,14 @@ const TLPanel: React.FC = () => {
                  <div className="flex gap-2">
                     {/* Quick assign to first available agent */}
                     {agents.filter(a => a.role === 'SALES_EXEC').length > 0 ? (
-                      <select 
-                        className="bg-slate-800 border border-white/10 rounded-xl px-3 py-2 text-xs font-bold text-slate-300 focus:outline-none focus:border-whatsapp/40"
+                       <select 
+                        className="bg-card border border-border rounded-lg px-3 py-2 text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 h-10"
                         defaultValue=""
                         onChange={(e) => e.target.value && handleAssignLead(lead.id, e.target.value)}
                       >
-                        <option value="" disabled>Assign to...</option>
+                        <option value="" disabled>Assign Agent</option>
                         {agents.filter(a => a.role === 'SALES_EXEC').map(a => (
-                          <option key={a.id} value={a.id}>{a.email.split('@')[0]}</option>
+                          <option key={a.id} value={a.id}>{a.name}</option>
                         ))}
                       </select>
                     ) : (
@@ -274,17 +275,17 @@ const TLPanel: React.FC = () => {
                         <AlertTriangle className="w-3 h-3" /> No sales agents
                       </span>
                     )}
-                    <button className="bg-slate-800 hover:bg-slate-700 p-2 rounded-xl text-slate-500 hover:text-white transition-colors">
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
+                     <button className="bg-muted/50 hover:bg-primary/20 p-2 rounded-lg text-muted-foreground hover:text-primary transition-colors border border-border h-10 w-10 flex items-center justify-center">
+                       <ChevronRight className="w-4 h-4" />
+                     </button>
                  </div>
                </div>
              ))}
            </div>
 
-           <div className="mt-6 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-slate-600 border-t border-white/5 pt-4">
-             <span>Team Size: <span className="text-whatsapp">{agents.length} Members</span></span>
-             <span>Closed Leads: <span className="text-whatsapp">{stats?.closedLeads || 0}</span></span>
+           <div className="mt-6 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-slate-600 border-t border-border pt-4">
+             <span>Team Size: <span className="text-primary">{agents.length} Members</span></span>
+             <span>Closed Leads: <span className="text-primary">{stats?.closedLeads || 0}</span></span>
            </div>
         </div>
 

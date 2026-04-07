@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Lock, ArrowRight, Briefcase, Loader2 } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Briefcase, Loader2, Eye, EyeOff } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../lib/api';
 import { useAuthStore } from '../store/auth';
@@ -11,6 +11,7 @@ export default function Register() {
     password: '',
     businessName: '',
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   
@@ -30,8 +31,6 @@ export default function Register() {
          navigate('/sales/dashboard', { replace: true });
        } else if (role === 'ACCOUNT_MANAGER') {
          navigate('/am/dashboard', { replace: true });
-       } else if (role === 'FINANCE') {
-         navigate('/finance/dashboard', { replace: true });
        }
     }
   }, [isAuthenticated, user, navigate]);
@@ -53,19 +52,19 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-cyber-900 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-background relative overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-cyan-accent/10 rounded-full blur-[100px] -z-10 animate-pulse delay-1000"></div>
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-whatsapp/5 rounded-full blur-[100px] -z-10 animate-pulse"></div>
+      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] -z-10 animate-pulse"></div>
 
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-lg glass p-10 rounded-3xl border border-white/10"
+        className="w-full max-w-lg bg-card p-10 rounded-lg border border-border"
       >
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-heading font-bold text-white mb-2">Join the Future</h2>
-          <p className="text-gray-400">Scale your WhatsApp operations efficiently.</p>
+          <h2 className="text-3xl font-heading font-bold text-foreground mb-2">Join the Future</h2>
+          <p className="text-muted-foreground">Scale your WhatsApp operations efficiently.</p>
         </div>
 
         {error && (
@@ -76,53 +75,60 @@ export default function Register() {
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2 col-span-2">
-            <label className="text-sm font-medium text-gray-300 ml-1">Business Name</label>
+            <label className="text-sm font-medium text-muted-foreground ml-1">Business Name</label>
             <div className="relative">
-              <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-              <input 
+              <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+               <input 
                 type="text" 
                 required
                 value={formData.businessName}
                 onChange={(e) => setFormData({...formData, businessName: e.target.value})}
                 placeholder="Loom Inc." 
-                className="w-full bg-cyber-900/50 border border-white/5 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-sans" 
+                className="w-full bg-muted/30 border border-border rounded-lg py-2 pl-12 pr-4 text-foreground placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm h-10" 
               />
             </div>
           </div>
 
           <div className="space-y-2 col-span-2">
-            <label className="text-sm font-medium text-gray-300 ml-1">Work Email</label>
+            <label className="text-sm font-medium text-muted-foreground ml-1">Work Email</label>
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-              <input 
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+               <input 
                 type="email" 
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
                 placeholder="john@loom.com" 
-                className="w-full bg-cyber-900/50 border border-white/5 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-sans" 
+                className="w-full bg-muted/30 border border-border rounded-lg py-2 pl-12 pr-4 text-foreground placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm h-10" 
               />
             </div>
           </div>
 
           <div className="space-y-2 col-span-2">
-            <label className="text-sm font-medium text-gray-300 ml-1">Password</label>
-            <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+            <label className="text-sm font-medium text-muted-foreground ml-1">Password</label>
+             <div className="relative">
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <input 
-                type="password" 
+                type={showPassword ? "text" : "password"} 
                 required
                 value={formData.password}
                 onChange={(e) => setFormData({...formData, password: e.target.value})}
                 placeholder="Create a strong password" 
-                className="w-full bg-cyber-900/50 border border-white/5 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-accent/20 transition-all font-sans" 
+                className="w-full bg-muted/30 border border-border rounded-lg py-2 pl-12 pr-12 text-foreground placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm h-10" 
               />
+              <button 
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-1.5 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
             </div>
           </div>
 
-          <button 
+           <button 
             disabled={loading}
-            className="col-span-2 bg-gradient-to-r from-cyan-accent to-whatsapp text-cyber-900 font-bold py-4 rounded-xl flex items-center justify-center group hover:shadow-cyan-accent/30 shadow-[0_0_20px_rgba(37,211,102,0.1)] transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
+            className="col-span-2 bg-primary text-primary-foreground font-black py-2 rounded-lg flex items-center justify-center group transition-all active:scale-95 disabled:opacity-50 uppercase text-[11px] tracking-[0.2em] h-10 shadow-none mt-2"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
               <>
@@ -134,9 +140,9 @@ export default function Register() {
         </form>
 
         <div className="mt-8 text-center">
-          <p className="text-sm text-gray-500 font-sans">
+          <p className="text-sm text-muted-foreground font-sans">
             Already have an account? 
-            <Link to="/login" className="text-whatsapp font-semibold ml-1 hover:underline">Log In</Link>
+            <Link to="/login" className="text-primary font-semibold ml-1 hover:underline">Log In</Link>
           </p>
         </div>
       </motion.div>

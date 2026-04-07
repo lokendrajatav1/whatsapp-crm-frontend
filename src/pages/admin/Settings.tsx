@@ -50,7 +50,7 @@ export default function Settings() {
   if (loading) {
     return (
       <div className="h-[calc(100vh-120px)] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-whatsapp animate-spin" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
@@ -58,46 +58,46 @@ export default function Settings() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500">
       <div>
-        <h2 className="text-3xl font-heading font-bold text-white">Cloud API Settings</h2>
-        <p className="text-gray-500 font-medium mt-1">Configure your Meta WhatsApp Cloud API credentials to enable real-time messaging.</p>
+        <h2 className="text-3xl font-heading font-bold text-foreground">Cloud API Settings</h2>
+        <p className="text-muted-foreground font-medium mt-1">Configure your Meta WhatsApp Cloud API credentials to enable real-time messaging.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="md:col-span-2">
           <form onSubmit={handleSave} className="space-y-6">
-            <div className="glass p-8 rounded-3xl border border-white/5 space-y-6">
+            <div className="bg-card p-8 rounded-lg border border-border space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-400 uppercase tracking-wider pl-1">Phone Number ID</label>
+                <label className="text-sm font-bold text-muted-foreground uppercase tracking-wider pl-1">Phone Number ID</label>
                 <input 
                   type="text" 
                   value={config.phoneNumberId}
                   onChange={(e) => setConfig({ ...config, phoneNumberId: e.target.value })}
                   placeholder="e.g. 104859201485..."
-                  className="w-full bg-cyber-900 border border-white/5 rounded-2xl py-4 px-6 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 focus:border-whatsapp/30 transition-all font-mono"
+                  className="w-full bg-background border border-border rounded-lg py-4 px-6 text-foreground focus:outline-none focus:ring-2 focus:ring-whatsapp/20 focus:border-whatsapp/30 transition-all font-mono text-sm h-14"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-400 uppercase tracking-wider pl-1">Access Token (Permanent)</label>
+                <label className="text-sm font-bold text-muted-foreground uppercase tracking-wider pl-1">Access Token (Permanent)</label>
                 <textarea 
                   rows={3}
                   value={config.accessToken}
                   onChange={(e) => setConfig({ ...config, accessToken: e.target.value })}
                   placeholder="EAAB..."
-                  className="w-full bg-cyber-900 border border-white/5 rounded-2xl py-4 px-6 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 focus:border-whatsapp/30 transition-all font-mono text-xs"
+                  className="w-full bg-background border border-border rounded-lg py-4 px-6 text-foreground focus:outline-none focus:ring-2 focus:ring-whatsapp/20 focus:border-whatsapp/30 transition-all font-mono text-xs"
                 />
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-bold text-gray-400 uppercase tracking-wider pl-1">Webhook Verify Token</label>
+                  <label className="text-sm font-bold text-muted-foreground uppercase tracking-wider pl-1">Webhook Verify Token</label>
                   <button 
                     type="button"
                     onClick={() => {
                         const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
                         setConfig({ ...config, webhookToken: token });
                     }}
-                    className="text-xs text-whatsapp font-bold hover:underline"
+                    className="text-xs text-primary font-bold hover:underline"
                   >
                     Generate Random
                   </button>
@@ -106,7 +106,7 @@ export default function Settings() {
                   type="text" 
                   value={config.webhookToken}
                   onChange={(e) => setConfig({ ...config, webhookToken: e.target.value })}
-                  className="w-full bg-cyber-900 border border-white/5 rounded-2xl py-4 px-6 text-white focus:outline-none focus:ring-2 focus:ring-whatsapp/20 focus:border-whatsapp/30 transition-all font-mono"
+                  className="w-full bg-background border border-border rounded-lg py-4 px-6 text-foreground focus:outline-none focus:ring-2 focus:ring-whatsapp/20 focus:border-whatsapp/30 transition-all font-mono text-sm h-14"
                 />
               </div>
             </div>
@@ -115,7 +115,7 @@ export default function Settings() {
               <button 
                 type="submit"
                 disabled={saving}
-                className="flex items-center space-x-2 bg-whatsapp px-8 py-4 rounded-2xl text-cyber-900 font-bold hover:shadow-[0_0_20px_rgba(37,211,102,0.3)] transition-all active:scale-95 disabled:opacity-50"
+                className="flex items-center space-x-2 bg-primary px-8 py-4 rounded-lg text-primary-foreground font-bold transition-all active:scale-95 disabled:opacity-50 shadow-none h-14"
               >
                 {saving ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -129,30 +129,30 @@ export default function Settings() {
         </div>
 
         <div className="space-y-6">
-          <div className="glass p-6 rounded-3xl border border-white/5 space-y-4">
-            <div className="flex items-center space-x-3 text-whatsapp">
+          <div className="bg-card p-6 rounded-lg border border-border space-y-4">
+            <div className="flex items-center space-x-3 text-primary">
               <Shield className="w-5 h-5" />
-              <h3 className="font-bold text-white">Security</h3>
+              <h3 className="font-bold text-foreground">Security</h3>
             </div>
-            <p className="text-xs text-gray-500 leading-relaxed font-sans">
+            <p className="text-xs text-muted-foreground leading-relaxed font-sans">
               Your tokens are stored in the database. Ensure your admin password is strong.
             </p>
           </div>
 
-          <div className="glass p-6 rounded-3xl border border-white/5 space-y-4">
+          <div className="bg-card p-6 rounded-lg border border-border space-y-4">
             <div className="flex items-center space-x-3 text-cyan-accent">
               <HelpCircle className="w-5 h-5" />
-              <h3 className="font-bold text-white">Need Help?</h3>
+              <h3 className="font-bold text-foreground">Need Help?</h3>
             </div>
-            <p className="text-xs text-gray-500 leading-relaxed font-sans">
-              Go to the <a href="https://developers.facebook.com/" target="_blank" className="text-whatsapp hover:underline">Meta Developer Portal</a> to find your credentials.
+            <p className="text-xs text-muted-foreground leading-relaxed font-sans">
+              Go to the <a href="https://developers.facebook.com/" target="_blank" className="text-primary hover:underline">Meta Developer Portal</a> to find your credentials.
             </p>
           </div>
           
-          <div className="glass p-6 rounded-3xl border border-white/5 space-y-4">
-             <h3 className="font-bold text-white text-sm">Webhook URL</h3>
-             <div className="bg-cyber-900/50 p-3 rounded-xl border border-white/5 flex items-center justify-between overflow-hidden">
-                <code className="text-[10px] text-gray-400 truncate pr-2">
+          <div className="bg-card p-6 rounded-lg border border-border space-y-4">
+             <h3 className="font-bold text-foreground text-sm">Webhook URL</h3>
+             <div className="bg-background/50 p-3 rounded-lg border border-border flex items-center justify-between overflow-hidden">
+                <code className="text-[10px] text-muted-foreground truncate pr-2">
                    {webhookUrl}
                 </code>
                 <button 
@@ -160,12 +160,12 @@ export default function Settings() {
                      navigator.clipboard.writeText(webhookUrl);
                      toast.success('Copied!');
                    }}
-                   className="text-gray-500 hover:text-white flex-shrink-0"
+                   className="text-muted-foreground hover:text-foreground flex-shrink-0"
                 >
                    <Copy className="w-4 h-4" />
                 </button>
              </div>
-             <p className="text-[10px] text-gray-500">Copy this URL into your Meta Webhook configuration.</p>
+             <p className="text-[10px] text-muted-foreground">Copy this URL into your Meta Webhook configuration.</p>
           </div>
         </div>
       </div>
