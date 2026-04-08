@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Lock, ArrowRight, Briefcase, Loader2, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Briefcase, Loader2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../lib/api';
 import { useAuthStore } from '../store/auth';
@@ -60,8 +60,15 @@ export default function Register() {
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-lg bg-card p-10 rounded-lg border border-border"
+        className="w-full max-w-lg bg-card p-10 rounded-lg border border-border relative"
       >
+        <Link 
+          to="/" 
+          className="absolute top-6 left-6 text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 text-[10px] font-black uppercase tracking-widest group"
+        >
+          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          Back to Home
+        </Link>
         <div className="text-center mb-8">
           <h2 className="text-3xl font-heading font-bold text-foreground mb-2">Join the Future</h2>
           <p className="text-muted-foreground">Scale your WhatsApp operations efficiently.</p>

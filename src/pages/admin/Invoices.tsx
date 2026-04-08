@@ -302,7 +302,7 @@ export default function Invoices() {
               <div className="flex items-center justify-between mb-8 border-b border-border pb-6">
                 <div>
                   <h3 className="text-2xl font-black text-foreground uppercase tracking-tighter">Fiscal <span className="text-purple-400">Emission</span></h3>
-                  <p className="text-muted-foreground text-[10px] font-black uppercase tracking-widest mt-1">Invoice Generation • Finance Hub</p>
+                  <p className="text-muted-foreground text-[10px] font-black uppercase tracking-widest mt-1">Invoice Generation • Billing Hub</p>
                 </div>
                 <button 
                   onClick={() => setIsModalOpen(false)}

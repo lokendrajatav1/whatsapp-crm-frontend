@@ -18,7 +18,14 @@ export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   }
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/dashboard" replace />;
+    const dashboardPaths: Record<string, string> = {
+      SUPER_ADMIN: '/superadmin/dashboard',
+      ADMIN: '/admin/dashboard',
+      TEAM_LEADER: '/tl/dashboard',
+      SALES_EXEC: '/sales/dashboard',
+      ACCOUNT_MANAGER: '/am/dashboard'
+    };
+    return <Navigate to={dashboardPaths[user.role] || '/'} replace />;
   }
 
   return <Outlet />;

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Lock, ArrowRight, MessageSquare, Loader2, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, ArrowRight, MessageSquare, Loader2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../lib/api';
 import { useAuthStore } from '../store/auth';
@@ -71,8 +71,16 @@ export default function Login() {
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-md bg-card p-10 rounded-lg border border-border"
+        className="w-full max-w-md bg-card p-10 rounded-lg border border-border relative"
       >
+        <Link 
+          to="/" 
+          className="absolute top-6 left-6 text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 text-[10px] font-black uppercase tracking-widest group"
+        >
+          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          Back to Home
+        </Link>
+
         <div className="text-center mb-10">
           <div className="inline-flex p-3 bg-primary/10 rounded-lg mb-6">
             <MessageSquare className="w-8 h-8 text-primary" />

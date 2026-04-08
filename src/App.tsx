@@ -49,8 +49,6 @@ import AMProjects from './pages/am/Projects';
 import AMMessages from './pages/am/Inbox';
 import AMReminders from './pages/am/Reminders';
 
-// Finance role has been deprecated. Billing is now handled by Admin and Account Manager.
-
 function App() {
   return (
     <Router>
@@ -78,65 +76,75 @@ function App() {
              <Route element={<DashboardLayout />}>
                 
                 {/* Sales Executive Specific (Lead Execution) */}
-                <Route path="/sales">
-                   <Route path="dashboard" element={<SalesDashboard />} />
-                   <Route path="leads" element={<SalesLeads />} />
-                   <Route path="messages" element={<SalesMessages />} />
-                   <Route path="messages/:id" element={<SalesMessages />} />
-                   <Route path="reminders" element={<SalesReminders />} />
-                   <Route index element={<Navigate to="dashboard" replace />} />
+                <Route element={<ProtectedRoute allowedRoles={['SALES_EXEC']} />}>
+                  <Route path="/sales">
+                     <Route path="dashboard" element={<SalesDashboard />} />
+                     <Route path="leads" element={<SalesLeads />} />
+                     <Route path="messages" element={<SalesMessages />} />
+                     <Route path="messages/:id" element={<SalesMessages />} />
+                     <Route path="reminders" element={<SalesReminders />} />
+                     <Route index element={<Navigate to="dashboard" replace />} />
+                  </Route>
                 </Route>
 
                 {/* Business Admin (Tenant Owner) */}
-                <Route path="/admin">
-                   <Route path="dashboard" element={<AdminDashboard />} />
-                   <Route path="leads" element={<AdminLeads />} />
-                   <Route path="services" element={<AdminServices />} />
-                   <Route path="projects" element={<AdminProjects />} />
-                   <Route path="invoices" element={<AdminInvoices />} />
-                   <Route path="messages" element={<AdminMessages />} />
-                   <Route path="messages/:id" element={<AdminMessages />} />
-                   <Route path="reminders" element={<AdminReminders />} />
-                   <Route path="settings" element={<AdminSettings />} />
-                   <Route path="business" element={<AdminBusiness />} />
-                   <Route path="autoreply" element={<AdminAutoReply />} />
-                   <Route path="team" element={<AdminTeam />} />
-                   <Route index element={<Navigate to="dashboard" replace />} />
+                <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
+                  <Route path="/admin">
+                     <Route path="dashboard" element={<AdminDashboard />} />
+                     <Route path="leads" element={<AdminLeads />} />
+                     <Route path="services" element={<AdminServices />} />
+                     <Route path="projects" element={<AdminProjects />} />
+                     <Route path="invoices" element={<AdminInvoices />} />
+                     <Route path="messages" element={<AdminMessages />} />
+                     <Route path="messages/:id" element={<AdminMessages />} />
+                     <Route path="reminders" element={<AdminReminders />} />
+                     <Route path="settings" element={<AdminSettings />} />
+                     <Route path="business" element={<AdminBusiness />} />
+                     <Route path="autoreply" element={<AdminAutoReply />} />
+                     <Route path="team" element={<AdminTeam />} />
+                     <Route index element={<Navigate to="dashboard" replace />} />
+                  </Route>
                 </Route>
 
                  {/* Team Leader (TL) Specific (Lead Management) */}
-                 <Route path="/tl">
-                    <Route path="dashboard" element={<TLDashboard />} />
-                    <Route path="leads" element={<TLLeads />} />
-                    <Route path="services" element={<TLServices />} />
-                    <Route path="projects" element={<TLProjects />} />
-                    <Route path="messages" element={<TLMessages />} />
-                    <Route path="messages/:id" element={<TLMessages />} />
-                    <Route path="reminders" element={<TLReminders />} />
-                    <Route index element={<Navigate to="dashboard" replace />} />
+                 <Route element={<ProtectedRoute allowedRoles={['TEAM_LEADER']} />}>
+                   <Route path="/tl">
+                      <Route path="dashboard" element={<TLDashboard />} />
+                      <Route path="leads" element={<TLLeads />} />
+                      <Route path="services" element={<TLServices />} />
+                      <Route path="projects" element={<TLProjects />} />
+                      <Route path="messages" element={<TLMessages />} />
+                      <Route path="messages/:id" element={<TLMessages />} />
+                      <Route path="reminders" element={<TLReminders />} />
+                      <Route index element={<Navigate to="dashboard" replace />} />
+                   </Route>
                  </Route>
 
                  {/* Account Manager Specific (Post-Sale) */}
-                 <Route path="/am">
-                    <Route path="dashboard" element={<AMDashboard />} />
-                    <Route path="leads" element={<AMLeads />} />
-                    <Route path="projects" element={<AMProjects />} />
-                    <Route path="messages" element={<AMMessages />} />
-                    <Route path="messages/:id" element={<AMMessages />} />
-                    <Route path="reminders" element={<AMReminders />} />
-                    <Route path="invoices" element={<AdminInvoices />} />
-                    <Route index element={<Navigate to="dashboard" replace />} />
+                 <Route element={<ProtectedRoute allowedRoles={['ACCOUNT_MANAGER']} />}>
+                   <Route path="/am">
+                      <Route path="dashboard" element={<AMDashboard />} />
+                      <Route path="leads" element={<AMLeads />} />
+                      <Route path="projects" element={<AMProjects />} />
+                      <Route path="messages" element={<AMMessages />} />
+                      <Route path="messages/:id" element={<AMMessages />} />
+                      <Route path="reminders" element={<AMReminders />} />
+                      <Route path="invoices" element={<AdminInvoices />} />
+                      <Route index element={<Navigate to="dashboard" replace />} />
+                   </Route>
                  </Route>
 
                 {/* Super Admin (Platform Owner) */}
-                <Route path="/superadmin">
-                   <Route path="dashboard" element={<SuperAdminDashboard />} />
-                   <Route path="businesses" element={<Businesses />} />
-                   <Route path="users" element={<SuperAdminUsers />} />
-                   <Route path="health" element={<Health />} />
-                   <Route path="settings" element={<SuperAdminSettings />} />
-                   <Route path="team" element={<SuperAdminTeam />} />
-                   <Route index element={<Navigate to="dashboard" replace />} />
+                <Route element={<ProtectedRoute allowedRoles={['SUPER_ADMIN']} />}>
+                  <Route path="/superadmin">
+                     <Route path="dashboard" element={<SuperAdminDashboard />} />
+                     <Route path="businesses" element={<Businesses />} />
+                     <Route path="users" element={<SuperAdminUsers />} />
+                     <Route path="health" element={<Health />} />
+                     <Route path="settings" element={<SuperAdminSettings />} />
+                     <Route path="team" element={<SuperAdminTeam />} />
+                     <Route index element={<Navigate to="dashboard" replace />} />
+                  </Route>
                 </Route>
 
              </Route>
